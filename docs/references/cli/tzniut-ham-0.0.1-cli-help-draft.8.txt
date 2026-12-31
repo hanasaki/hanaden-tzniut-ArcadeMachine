@@ -1,0 +1,811 @@
+TZNIUT-HAM(1)                CLI REVIEW DRAFT                 TZNIUT-HAM(1)
+
+NAME
+    tzniut-ham - offline arcade cabinet, game development and distribution
+                 toolkit for the Hanaden Game Language (HGL)
+
+VERSION
+    Product: 0.0.1
+    CLI contract: 0.0.1-draft.8 (proposed)
+    Basis: integrated engineering design 0.0.1-draft.7, snapshot 007
+    Review date: 2026-12-29
+
+    DESIGN REVIEW ONLY. This is proposed complete human-readable help,
+    not the output of an existing qualified executable. Commands, option
+    semantics and future adapters require approval and conformance tests.
+
+SYNOPSIS
+    tzniut-ham [GLOBAL-OPTIONS] COMMAND [SUBCOMMAND ...]
+               [OPTIONS] [--] [OPERANDS ...]
+
+    tzniut-ham [-h | --help]
+    tzniut-ham [-V | --version]
+    tzniut-ham help [-a] [-f FORMAT] [COMMAND [SUBCOMMAND ...]]
+    tzniut-ham COMMAND [SUBCOMMAND ...] --help
+
+    tzniut-ham ide list
+    tzniut-ham ide IDE modules
+    tzniut-ham ide IDE MODULE ACTION [OPTIONS] [--] [OPERANDS ...]
+
+DESCRIPTION
+    Tzniut HAM provides one native command-line executable and the full
+    arcade runtime. It can run the native cabinet, serve its embedded
+    browser application, develop and qualify HGL games, manage data-only
+    cartridges, export offline distributions and integrate supported IDEs.
+
+    HGL source and declared resources are authoritative. A cartridge is
+    untrusted data, not an executable host program. Source, package,
+    bytecode, content and trust checks cannot be bypassed by running from
+    an IDE, a cache, a debugger, a command or a different runtime target.
+
+    Operation is local and offline-first. No account, central registry,
+    marketplace download, LLM or external service is required. External
+    prerequisites already installed on the system may still be required.
+    In particular, installing an IDE plugin does not install the IDE.
+
+    Running without a command prints root help; launching a graphical
+    desktop shortcut invokes the arcade command explicitly.
+
+UTILITY SYNTAX
+    POSIX-inspired syntax with documented extensions for nested command
+    paths, long options and machine-readable output. This is not a claim
+    of formal POSIX utility conformance.
+
+    * Commands, subcommands and IDs are case-sensitive lowercase tokens.
+    * Uppercase placeholders name arguments, not literal typed words.
+    * Brackets enclose optional arguments. A vertical bar separates
+      mutually exclusive alternatives. Ellipses allow repetition.
+    * Global options precede COMMAND. Leaf options follow the complete
+      command path and precede operands; no interspersed options required.
+    * Options requiring values accept a separate argument. Long options
+      also accept --name=VALUE. Do not abbreviate long option names.
+    * Use -- to terminate option recognition. Quote shell arguments
+      containing spaces. Use ./-name or -- before a leading-dash operand.
+    * Only commands which document '-' accept it as standard input or
+      output. This draft reserves that token for future explicit streams.
+    * Unknown options, missing values and contradictory alternatives
+      produce a usage error rather than guessed behavior.
+    * No interactive color, terminal escapes, Unicode or pager required
+      for plain-text help. No ANSI coloring or backspace overstrikes.
+
+GLOBAL OPTIONS
+    -h, --help
+        Print help for the current command path and exit. No action is
+        performed. The root form lists command families.
+
+    -V, --version
+        Print product, CLI contract and build identity and exit.
+        Used as a root option only.
+
+    --data-dir DIR
+        Override the local application data root for this invocation.
+        Discover effective paths with 'paths'. Browser-origin storage
+        remains independent. Does not relocate or migrate existing data.
+
+    --format text|json|ndjson
+        Select the output representation for compatible commands.
+        Default: text. Unsupported formats are usage errors. This
+        global option precedes COMMAND. A command-specific --format has
+        a separate, documented meaning.
+
+    --offline
+        Forbid non-loopback network interaction. No marketplace access
+        or automatic downloads. An explicitly requested loopback server
+        or loopback browser/debug session is permitted. An explicit LAN
+        binding is incompatible with this option.
+
+    --verbose
+        Increase diagnostic detail on standard error. Does not alter
+        the requested output format or weaken admission rules.
+
+    Root help and version do not create data directories, mutate state,
+    open a graphical window, contact a network or invoke another program.
+
+COMMANDS
+    arcade      Open the full native graphical arcade cabinet.
+    serve       Serve the complete embedded browser application.
+    about       Display copyright, licenses and component information.
+    version     Display product, contract, component and build versions.
+    paths       Report effective application directories and configuration.
+    help        Display or extract command documentation.
+    schema      Inspect or validate against published machine contracts.
+    game        Author, compile, verify, run and test HGL games.
+    cart        Pack, inspect, admit and manage data-only cartridges.
+    trust       Inspect and manage explicitly authorized trust records.
+    review      Inspect and record policy admission review decisions.
+    debug       Launch an authorized game debugging session.
+    lsp         Run the HGL Language Server Protocol endpoint.
+    dap         Run the Debug Adapter Protocol endpoint.
+    ide         Discover and manage IDE-specific modules.
+    export      Export self-contained website or system artifacts.
+    docs        Export offline product and developer documentation.
+    bench       Run bounded, reproducible benchmark measurements.
+    evidence    Export recorded test and qualification evidence.
+
+COMMAND REFERENCE
+
+    arcade [-f | --fullscreen]
+           [--windowed] [--view 2d|2.5d|3d]
+           [--quality high|medium|grayscale]
+
+        Launch the native full cabinet, with the installed cartridge
+        catalog, profiles, settings, controls and actual gameplay.
+
+        -f, --fullscreen    Start fullscreen.
+        --windowed          Start in a window; exclusive with -f.
+        --view MODE         Request the initial presentation mode.
+        --quality MODE      Request the initial color/quality mode.
+
+        Values override the corresponding saved settings for this
+        invocation. Unsupported modes report actual capability and use
+        only a documented, safe visual fallback. Game rules do not
+        silently change with display capability.
+
+    serve [--bind ADDRESS] [--port PORT] [--directory DIR] [--allow-lan]
+
+        Run a static HTTP server in the foreground. Serve the exact
+        embedded website, or an explicitly selected static directory.
+        Stop with the platform's normal interrupt mechanism.
+
+        --bind ADDRESS      Default: 127.0.0.1 (loopback only).
+        --port PORT         Default: 8080; 0 selects an available port.
+        --directory DIR     Serve an explicit extracted website root.
+        --allow-lan         Acknowledge an explicit non-loopback bind.
+
+        No automatic browser launch, remote URLs, cartridge registry,
+        native file access, administrative API or exposed debug endpoint.
+        An occupied requested port fails; it is not silently changed.
+        Report the actual listening address and URL. A LAN bind requires
+        both a non-loopback ADDRESS and --allow-lan.
+
+    about
+        Report product identity, author, licenses, third-party notices,
+        supported runtime targets and known qualification limitations.
+
+    version
+        Report exact build, product, CLI, HGL, bytecode, manifest,
+        capability, evidence and relevant IDE module contract versions.
+        Unknown and unqualified components are labeled as such.
+
+    paths
+        Report the resolved data, configuration, cache, state, registry
+        and log locations, including override sources and effective
+        non-secret configuration. Does not create or modify directories.
+
+    help [-a] [-f text|man|markdown|json] [COMMAND [SUBCOMMAND ...]]
+
+        No operands: show root help. A command path: show its help.
+        Intermediate paths list available child commands and actions.
+
+        -a, --all           Display the entire command tree and manual.
+                            With a command path, expand its subtree.
+        -f, --format FORMAT
+                            text: plain ASCII help (default).
+                            man:  plain ASCII man-page-style rendering.
+                            markdown: portable documentation source.
+                            json: versioned command metadata.
+
+        Examples:
+            tzniut-ham help ide
+            tzniut-ham ide vscode plugin install --help
+            tzniut-ham help -a -f man
+
+    schema show [-f json] NAME
+    schema validate NAME FILE
+
+        Show the exact versioned machine contract, or validate FILE
+        against it. NAME is one of:
+            hgl manifest bytecode rating api replay cli
+
+        'show' emits the appropriate embedded machine representation;
+        -f, --format json requests the canonical JSON representation.
+        The CLI command-graph schema is JSON. 'validate' performs all
+        applicable structural and semantic checks for that contract.
+        This is not a substitute for full cartridge admission.
+
+    game new -o DIR GAME-ID
+        Create an original HGL project skeleton with manifest, source,
+        asset inventory, documentation and initial test definitions.
+        DIR must not already exist unless explicitly empty. No network.
+
+        -o, --output DIR    Explicit destination directory (required).
+        GAME-ID             Canonical game identifier.
+
+    game check SOURCE
+        Parse and type-check HGL, resolving declared capabilities and
+        emitting diagnostics. No execution, rendering or publication.
+        SOURCE is an HGL file or an HGL project directory.
+
+    game format [--check | -o FILE] HGL-FILE
+        Format HGL source. Without options, write formatted text to
+        standard output. The original file is never changed in place.
+
+        --check             Validate canonical formatting; no writes.
+        -o, --output FILE   Write formatted source to a new named file.
+
+    game compile -o FILE SOURCE
+        Compile authoritative HGL source and declared resources into
+        canonical bytecode after required compiler and admission checks.
+
+        -o, --output FILE   Explicit new bytecode output (required).
+
+    game verify BYTECODE
+        Independently decode and verify type, structure, resource limits,
+        capability references, source identity and version bindings.
+        Bytecode verification alone is not content admission.
+
+    game run [--target native|browser] [--headless] GAME
+        Run admitted source or a cartridge using the actual qualified
+        cabinet runtime. Default target: native. GAME names an HGL
+        project, package file or installed GAME-ID@VERSION reference.
+
+        --target TARGET     Select native or browser runtime.
+        --headless          Execute without graphical presentation.
+                            Supported targets only; not a graphical test.
+
+        A browser run uses a local browser host and explicitly selected
+        session. No remote service or reduced gameplay simulation.
+
+    game test [--target native|browser|all] [--suite SUITE-ID] GAME
+        Run declared tests and applicable regression suites against the
+        exact game/runtime candidate. Report measured results, artifacts,
+        test identities, and qualification limitations.
+
+        --target TARGET     Default: native; all requires both targets.
+        --suite SUITE-ID    Select a declared test suite.
+                            Omit to run the required default suites.
+
+        Test groups may contain nested suites. A skipped, blocked,
+        missing or unexecuted required test is not a successful result.
+
+    game replay [--target native|browser] GAME REPLAY-FILE
+        Validate the replay version and candidate identity, then
+        reproduce canonical input and state transitions. Report
+        checkpoint/event digest comparison and mismatches.
+
+    game disassemble [-o FILE] BYTECODE
+        Independently decode verified bytecode into a documented
+        human-readable representation. No execution.
+
+    game assemble -o FILE ASSEMBLY-FILE
+        Produce candidate bytecode from the published assembly notation.
+        Verify it independently. Assembly does not confer admission or
+        replace the authoritative original HGL project.
+
+    game decompile [-o FILE] BYTECODE
+        Extract an inspectable best-effort HGL-like representation and
+        report unavailable metadata. Does not promise exact source
+        reconstruction or grant admission to reconstructed output.
+
+    game profile [--target native|browser] [--ticks COUNT] GAME
+        Profile the actual runtime with bounded workload and resource
+        measurement. Report target, mode, workload and observed metrics.
+
+        --ticks COUNT       Positive maximum simulation tick count.
+                            If omitted, use the documented profile.
+
+    game output conventions:
+        -o, --output FILE   Explicit new output file.
+        Where optional, omit -o to write text to stdout. Binary
+        compilation and assembly require an explicit new output file.
+        An operation never silently overwrites the original source,
+        cartridge, replay or previous output.
+
+    cart pack -o FILE DIR
+        Validate a complete HGL project, assets, manifest, documentation,
+        provenance, rights and applicable policy; create a canonical
+        data-only cartridge archive. DIR is the source project root.
+
+    cart unpack -o DIR FILE
+        Validate archive structure and safely extract to an explicit,
+        new or empty destination. Extraction is not installation or
+        permission to execute. Refuse unsafe or undeclared archive paths.
+
+    cart inspect FILE
+        Read manifest, inventory, versions, declared ratings, licenses
+        and identities without executing or rendering cartridge content.
+
+    cart scan FILE [FILE ...]
+        Scan one or more archives for structural, resource, security,
+        rights and content-policy violations. Report determinate and
+        unresolved results per input. All required gates remain active
+        on subsequent compile, install, load and hot reload.
+
+    cart verify FILE
+        Verify exact package digest, inventory, format, authenticity
+        where required, and declared/derived identity bindings. Does not
+        silently convert an untrusted signature into policy approval.
+
+    cart rate FILE
+        Report declared and evaluated multidimensional content ratings,
+        policy applicability and unresolved findings. Does not approve
+        or install the cartridge.
+
+    cart install [--dry-run] FILE
+        Stage, verify and admit the exact data-only package, then install
+        transactionally into the local cartridge registry. An identical
+        installed version and digest is successful without duplication;
+        a conflicting same-version digest must fail.
+
+        --dry-run           Validate and report planned changes without
+                            modifying installation or registry state.
+
+    cart list
+        List installed cartridge identities, versions, digests, policy
+        status and availability. Built-in cartridges are distinguished
+        from user-installed packages.
+
+    cart remove [--dry-run] GAME-ID@VERSION
+        Remove the exact installed cartridge version, if removable.
+        Preserve saved games, scores, unrelated versions and user data.
+        Refuse removal of immutable embedded assets. No implicit purge.
+
+        --dry-run           Report intended registry change; no removal.
+
+    cart fsck [FILE]
+        Read-only integrity check of the specified archive, or of the
+        installed registry and referenced package data if omitted.
+        Never repair implicitly.
+
+    cart repair -o FILE DAMAGED-FILE
+        Attempt permitted, non-destructive repair into a new archive.
+        Report every recovered/unrecoverable element. Repaired content
+        has a new identity and requires renewed verification and
+        admission; old signatures and approvals do not transfer.
+
+    trust inspect [KEY-ID]
+        Inspect current local trust records, scopes, origin and known
+        revocation state, optionally filtered by exact key identity.
+
+    trust import FILE
+        Validate and import an explicitly authorized offline trust
+        record or signed trust bundle. Import is subject to the existing
+        authority model; an imported key cannot self-authorize.
+
+    trust revoke KEY-ID
+        Record an authorized local revocation of the exact trust record.
+        Existing approvals depending on the revoked authority are
+        re-evaluated. Disconnected installations cannot know about
+        revocations not yet received.
+
+    review inspect FILE
+        Inspect exact package-bound review and policy decision records.
+        Never display unapproved or suspected unlawful media.
+
+    review approve --key KEY-ID --evidence FILE -o FILE CART-FILE
+    review reject  --key KEY-ID --reason TEXT -o FILE CART-FILE
+
+        Create an explicit, signed decision record for the exact
+        cartridge and policy snapshot. Require a qualified reviewer's
+        authorization and completed applicable review evidence.
+        Approval cannot override a mandatory denial or missing evidence.
+        Rejection records a reason through the authorized review flow.
+
+        --key KEY-ID        Select the authorized signing identity.
+        --evidence FILE     Supply completed policy review evidence.
+        --reason TEXT       State the explicit rejection reason.
+        -o, --output FILE   New signed decision record (required).
+
+    debug [--target native|browser] GAME
+        Launch an authorized development/debug session. Enforce the
+        same engine, cartridge gates, source maps and checked source
+        identity as normal execution. Debug state changes are isolated
+        from ordinary scores, saves and other players.
+
+    lsp --stdio
+        Run the versioned HGL Language Server Protocol endpoint in the
+        foreground using the documented framed standard I/O transport.
+
+    dap --stdio
+        Run the versioned Debug Adapter Protocol endpoint in the
+        foreground using the documented framed standard I/O transport.
+
+        Protocol endpoints reserve standard output for protocol frames;
+        diagnostics/logs go only to standard error. They do not expose
+        a network listener by default.
+
+IDE COMMANDS
+
+    ide list
+        List IDE identifiers, support/qualification status, available
+        adapters and, where known, supported host platforms. Discovery
+        does not install or download anything.
+
+    ide IDE modules
+        List modules available for the named IDE and their capabilities.
+
+    ide IDE MODULE status [--ide-path PATH] [--cli-path PATH]
+        Report detected IDE/module installation, versions, package mode,
+        target, compatibility and the resolved CLI where applicable.
+        Status is observational; missing installation is reported as
+        an ordinary status value, not an installation request.
+
+    ide IDE MODULE check [--ide-path PATH] [--cli-path PATH]
+                         [--thin | --standalone | --file FILE]
+        Read-only compatibility and installation preflight. Verify IDE
+        executable, host, target, versions, package identity, trust,
+        adapter support, required permissions and prerequisites.
+        Report what prevents installation; do not repair automatically.
+        With no package mode/file selected, check the host and module
+        environment only; do not imply a verified package.
+
+    ide IDE MODULE export (--thin | --standalone) -o FILE
+                         [--target TARGET]
+        Export a verified installable module archive to a new file.
+        This does not invoke the IDE, change its installation, alter
+        PATH or create a persistent CLI installation.
+
+    ide IDE MODULE install (--thin | --standalone | --file FILE)
+                          [--ide-path PATH] [--cli-path PATH]
+                          [--dry-run]
+        Explicitly install the chosen module for the current user in the
+        detected local IDE's default user profile. Preflight the package
+        and environment before invoking the approved IDE installer.
+
+    ide IDE MODULE uninstall [--ide-path PATH] [--dry-run]
+        Explicitly remove the identified module from the selected IDE
+        installation. Do not remove the editor, user projects, game data,
+        other modules or an independently installed native HAM binary.
+
+    IDE IDENTIFIERS
+        vscode     Proposed initial qualified adapter: Visual Studio Code
+                   desktop extension host. Actual release availability
+                   is reported by 'ide list' and 'ide vscode modules'.
+
+        No other IDE adapter is promised in 0.0.1. Additional identifiers
+        may be registered in later qualified releases without changing
+        this command grammar. Unknown identifiers are usage errors;
+        known but unavailable adapters return unavailable capability.
+        Support for desktop, remote and browser IDE hosts is distinct.
+
+    MODULE IDENTIFIERS
+        plugin     Full IDE integration module: HGL editing, diagnostics,
+                   build, test, actual runtime, source debugging, help
+                   and packaging via the shared HAM runtime and APIs.
+
+        The module identifier is logical, not an IDE's package suffix.
+        For vscode, 'plugin' maps to the VS Code extension and .vsix
+        package format. Future modules may have different capabilities;
+        every available action and option is discoverable in help.
+
+    IDE MODULE OPTIONS
+        --thin
+            Select the thin package. Contains the IDE adapter and its
+            required resources, but no native tzniut-ham executable.
+            For vscode, the primary native executable embeds this VSIX.
+            Installation needs an existing durable compatible HAM CLI.
+
+        --standalone
+            Select the target-specific standalone package. Contains the
+            thin adapter and the exact verified native HAM executable
+            for its supported target. The nested native executable
+            embeds only the thin package; no recursive self-inclusion.
+            It still requires the target IDE, its host environment and
+            applicable system dependencies to be installed.
+
+        --file FILE
+            Use an explicitly supplied local module package. Inspect and
+            verify target, variant, identity, compatibility and trust
+            from the package itself. Exclusive with --thin/--standalone.
+
+        --ide-path PATH
+            Select the installed IDE command/launcher explicitly.
+            Resolve and verify its executable path before invocation.
+            Without this option, use documented adapter discovery.
+            Ambiguous or incompatible discovery fails with guidance.
+
+        --cli-path PATH
+            Select a durable compatible native tzniut-ham executable
+            for the thin package. With standalone packages, use the
+            verified bundled executable instead; this override is not
+            applicable. Not a request to copy a binary or modify PATH.
+
+        --target TARGET
+            On export, select a qualified target package if available.
+            Otherwise default to the current qualified target for a
+            standalone package. The thin package may be host-neutral
+            where the IDE adapter is qualified. This option does not
+            request cross-compilation or download a target.
+
+        -o, --output FILE
+            Explicit new package output path (required for export).
+            For vscode use the .vsix suffix.
+
+        --dry-run
+            Report the exact selected target, adapter, package mode,
+            resolved installation and proposed changes. Validate what
+            can be checked without modifying IDE or HAM state. Do not
+            invoke a state-changing installer.
+
+    IDE INSTALLATION CONTRACT
+        'install' is an action, not an option. Exactly one of --thin,
+        --standalone or --file FILE is required. There is no --install
+        modifier and export never installs implicitly.
+
+        A thin install prefers an explicitly configured compatible CLI or
+        the durable invoking CLI when qualified; absent or ambiguous
+        resolution is an error. An installation must not pin an ephemeral
+        temporary executable path.
+
+        Standalone export assembles only qualified native payloads and
+        the corresponding thin package. A locally generated package does
+        not falsely claim a release publisher's signature. Prebuilt
+        release packages retain verifiable provenance.
+
+        Installation is local and user-scoped. No elevation, marketplace
+        fetch, automatic IDE installation, dependency download, PATH
+        change, remote-host mutation or shell-string evaluation.
+
+        Refuse mismatch of platform, architecture, IDE compatibility,
+        CLI contract, content identity or required trust. Validate before
+        requesting installation. An identical verified version already
+        installed is successful without a second installation.
+
+        A conflicting installed version or different digest is rejected
+        pending a separately approved replacement/upgrade operation.
+        No implicit uninstall, forced downgrade or bypass option.
+
+        Recheck installed identity and compatibility after installation
+        or removal. Report actual outcome, including partial changes.
+        Preserve pre-existing installations on preflight failure; do
+        not claim rollback support unless the IDE adapter qualifies it.
+
+        Installation uses a fixed executable and argument vector,
+        through the supported IDE's installer (e.g. the VS Code CLI),
+        never construction of a shell command from untrusted paths.
+
+        The standalone module's embedded CLI may later be explicitly
+        exported to a user-chosen path through the IDE module UI after
+        verification. Installation itself does not install it into PATH.
+
+    IDE EXAMPLES
+        tzniut-ham ide list
+        tzniut-ham ide vscode modules
+        tzniut-ham ide vscode plugin --help
+        tzniut-ham ide vscode plugin status
+        tzniut-ham ide vscode plugin check --thin
+        tzniut-ham ide vscode plugin install --thin --dry-run
+        tzniut-ham ide vscode plugin install --thin
+        tzniut-ham ide vscode plugin install --standalone
+        tzniut-ham ide vscode plugin export --thin -o ham-thin.vsix
+        tzniut-ham ide vscode plugin export --standalone -o ham-full.vsix
+        tzniut-ham ide vscode plugin install --file ./ham-full.vsix
+        tzniut-ham ide vscode plugin uninstall
+
+    export website (--format tar.gz|zip -o FILE | --directory DIR)
+        Extract the exact embedded, independently self-hostable static
+        website as an archive or a new/empty directory. Include approved
+        embedded cartridges, assets, service worker and documentation.
+        Does not include private profiles, saves, keys or user logs.
+
+        --format FORMAT     Archive format: tar.gz or zip. This leaf
+                            option selects the archive encoding, not
+                            the global diagnostic output representation.
+        -o, --output FILE   New archive destination.
+        --directory DIR     Explicit directory extraction instead.
+
+    export system -o FILE
+        Export the versioned complete system tar.gz: applicable native
+        distribution, embedded website, source, official cartridges,
+        tool/build pins, schemas, tests, offline docs, licenses and
+        permitted evidence. Report what is not qualified or included.
+        No personal data or claims of a fully disconnected rebuild
+        without the separately qualified build prerequisites.
+
+    docs export -o FILE
+        Export standalone offline documentation as tar.gz, including
+        the CLI manual, command metadata, HGL/API references, embedded
+        diagrams, required local rendering assets and static fallbacks.
+
+    bench [--target native|browser|all] [--suite SUITE-ID]
+        Perform declared bounded benchmark runs and report actual
+        measurements, environment, workload, versions and limitations.
+        Not a fabrication of theoretical or target performance.
+
+    evidence export -o FILE [RUN-ID]
+        Export recorded versioned qualification evidence for the selected
+        exact run or current evidence set. Preserve stable test/suite
+        identities, measured results, hashes and relevant limitations.
+        Do not export private keys, user logs or unrelated personal data.
+
+OPERANDS
+    FILE, DIR, PATH
+        Filesystem paths. The shell handles quoting and expansion.
+        Paths containing leading '-' require a '--' delimiter or an
+        unambiguous relative path such as './-name'.
+
+    GAME-ID, GAME-ID@VERSION
+        Canonical cartridge identifier, with exact semantic version for
+        a destructive operation. Embedded versions are not removable.
+
+    GAME, SOURCE, BYTECODE, REPLAY-FILE
+        Explicit game project, package, installed identity, HGL source,
+        compiled bytecode or replay input as specified by the command.
+        The parser must reject ambiguous operand interpretations.
+
+    IDE, MODULE, ACTION
+        Canonical lowercase registry identifiers and explicit operation.
+        Neither IDE nor MODULE means an arbitrary executable name.
+        Availability depends on the installed/qualified adapter.
+
+    TARGET
+        Qualified runtime or package platform target as documented by
+        the command. Runtime target names are native and browser.
+        A native package's target also binds its actual OS/architecture.
+
+    RUN-ID, SUITE-ID, KEY-ID
+        Exact identifiers returned by the relevant evidence, suite or
+        trust system. No implicit guessing of identifiers.
+
+STDIN
+    Ordinary commands do not implicitly read from standard input.
+    lsp --stdio and dap --stdio consume their documented framed protocol.
+    A future command exposing '-' as a stream must specify its format
+    and safety behavior. This draft defines no implicit file streams.
+
+STDOUT
+    Requested payloads, results and help only. Human-readable text
+    contains no terminal-decoration bytes by default. Machine output
+    is a versioned JSON object/array or NDJSON event stream where
+    declared supported. Do not mix progress, prompts, banners, log
+    messages or escape sequences into machine output or protocol frames.
+
+    Reporting formats (proposed initial capability contract):
+        text     All ordinary commands, where an output is applicable.
+        json     About/version/paths, validation and reporting results,
+                 status/list/inspect/check/scan/verify/rate, test and
+                 replay results, profile and bench summaries, and
+                 applicable install/export transaction reports.
+        ndjson   Streaming scan/test/replay/profile/bench and transaction
+                 events when exposed by that command's contract.
+
+    A command that emits a specific file representation, archive,
+    bytecode, source or protocol payload uses that format instead of
+    a global reporting option; incompatible combinations fail before
+    work. Use command-local help to discover accepted formats. JSON
+    and NDJSON have explicit versioned schemas and never share stdout
+    with another payload.
+
+STDERR
+    Diagnostics, warnings and progress. Include clear actionable error
+    reasons and, when available, stable diagnostic IDs. No secret
+    credentials, personal saves or raw disallowed content.
+
+EXIT STATUS
+    0   Successful requested operation or explicit help/version.
+    1   Validation, verification or test failure; incomplete required
+        test outcomes cannot be counted as successful qualification.
+    2   Usage error: unknown action/option, missing/invalid argument or
+        conflicting options.
+    3   Policy or trust denial, unauthorized operation or admission gate.
+    4   Input/output, filesystem, packaging or installation I/O failure.
+    5   Internal fault or violated invariant.
+    6   Required platform, prerequisite or capability unavailable.
+
+    A status of 0 on a discovery command means discovery succeeded,
+    not that a module is installed or independently qualified.
+    Machine-readable outcomes retain detailed per-item test and
+    diagnostic statuses. Batch commands cannot mask failing items.
+    If several failure classes occur, policy denial takes precedence,
+    then internal fault, I/O failure, unavailable capability and
+    validation failure. Usage errors prevent operation before execution.
+    Host interruption is not a successful result.
+
+ENVIRONMENT
+    No required environment variables or secrets for ordinary play.
+    HOME, XDG_CONFIG_HOME, XDG_DATA_HOME, XDG_CACHE_HOME,
+    XDG_STATE_HOME and platform-specific equivalent directories may
+    affect default local paths. PATH is consulted only by documented
+    IDE executable discovery; it is never rewritten by installation.
+
+    Explicit invocation options override applicable local settings,
+    then documented environment/platform defaults. User policy and
+    immutable release trust rules cannot be relaxed by this precedence.
+    'paths' reports effective values without exposing secrets.
+
+FILES
+    On Debian/Linux, default locations follow the applicable XDG
+    directories (fallbacks shown):
+
+        ~/.config/tzniut-ham/     Local configuration and user policy
+        ~/.local/share/tzniut-ham/
+                                Installed data, registry and profiles
+        ~/.cache/tzniut-ham/      Rebuildable cache
+        ~/.local/state/tzniut-ham/
+                                Local state, logs and evidence indexes
+
+    Other qualified operating systems use their platform equivalents.
+    Actual locations, overrides and supported paths are shown by
+    'paths'. Browser data normally uses origin-scoped storage.
+
+    File output options never silently overwrite an existing path.
+    New-directory extraction accepts a nonexistent or explicitly empty
+    directory as documented. No implicit repair, installation, publish,
+    network access, trust import or privileged system change.
+
+SECURITY AND SAFETY
+    All inputs are untrusted until validated: archive paths, manifests,
+    HGL source, assets, bytecode, replay data and IDE package payloads.
+    All applicable mandatory content and technical gates stay enabled.
+    No force, skip-policy, unrestricted debug or arbitrary-plugin-code
+    option is exposed. Offline use is not a permission to ignore gates.
+
+    Mutating operations are explicit and scoped to their stated target.
+    A dry-run reports intended changes and never performs them.
+    Exact package identity and version prevent ambiguous replacement.
+    Errors identify partial outcomes; safe recovery does not overwrite
+    originals or claim unsupported rollback.
+
+    Logs and evidence use versioned schemas, UUIDv7 event identifiers
+    and ISO-8601 UTC timestamps where applicable. Sensitive data is
+    excluded or redacted; deterministic game time is distinct from
+    operating-system wall-clock time.
+
+EXAMPLES
+    Display complete plain ASCII manual:
+        tzniut-ham help -a -f man
+
+    Recover the command graph for tools or IDE completion:
+        tzniut-ham help -a -f json
+        tzniut-ham schema show -f json cli
+
+    Launch the native arcade:
+        tzniut-ham arcade --fullscreen
+
+    Serve the full embedded browser application locally:
+        tzniut-ham serve --bind 127.0.0.1 --port 8080
+        tzniut-ham serve --port 0
+
+    Export and host independently:
+        tzniut-ham export website --format tar.gz -o ham-site.tar.gz
+        tzniut-ham docs export -o ham-docs.tar.gz
+        tzniut-ham export system -o ham-system.tar.gz
+
+    Develop an original HGL cartridge:
+        tzniut-ham game new -o ./beacon-press beacon-press
+        tzniut-ham game check ./beacon-press
+        tzniut-ham game test --target all ./beacon-press
+        tzniut-ham cart pack -o ./beacon-press.tar.gz ./beacon-press
+        tzniut-ham cart scan ./beacon-press.tar.gz
+        tzniut-ham cart install --dry-run ./beacon-press.tar.gz
+        tzniut-ham cart install ./beacon-press.tar.gz
+
+        Passing technical checks is not sufficient for policy admission.
+
+    Inspect and repair a damaged cartridge without altering it:
+        tzniut-ham cart fsck ./damaged.tar.gz
+        tzniut-ham cart repair -o ./repaired.tar.gz ./damaged.tar.gz
+
+    Obtain/install a VS Code plugin without network access:
+        tzniut-ham ide vscode plugin check --thin
+        tzniut-ham ide vscode plugin install --thin
+        tzniut-ham ide vscode plugin export --standalone -o ham.vsix
+        tzniut-ham ide vscode plugin install --file ./ham.vsix
+
+    Select explicit existing IDE and native executable paths:
+        tzniut-ham ide vscode plugin install --thin \
+            --ide-path /usr/bin/code --cli-path /opt/ham/tzniut-ham
+
+    Export a package for manual installation in VS Code:
+        tzniut-ham ide vscode plugin export --thin -o ham-thin.vsix
+        code --install-extension ./ham-thin.vsix
+
+        The external editor installer is separate from HAM. Verify the
+        exact package and compatible CLI first; HAM's install command
+        is preferred where the adapter is qualified.
+
+SEE ALSO
+    tzniut-ham help -a
+    tzniut-ham help ide
+    tzniut-ham help game
+    tzniut-ham help cart
+    tzniut-ham help ide vscode plugin install
+    tzniut-ham schema show cli
+    Embedded offline documentation and corresponding source.
+
+COPYRIGHT
+    Copyright (C) 2026 Frederick Bloom.
+    Official HAM source: AGPL-3.0-only.
+    Third-party components retain their applicable license notices.
+
+TZNIUT-HAM(1)                   0.0.1                        TZNIUT-HAM(1)
