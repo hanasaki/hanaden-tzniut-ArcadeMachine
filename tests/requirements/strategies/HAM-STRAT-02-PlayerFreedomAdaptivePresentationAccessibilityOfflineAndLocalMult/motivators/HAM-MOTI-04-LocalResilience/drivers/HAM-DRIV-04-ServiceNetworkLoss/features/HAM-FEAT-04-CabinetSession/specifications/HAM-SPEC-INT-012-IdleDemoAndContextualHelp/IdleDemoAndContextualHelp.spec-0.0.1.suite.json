@@ -1,0 +1,27 @@
+{
+  "id": "HAM-SPEC-INT-012",
+  "class": "spec",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-04-CabinetSession/specifications/HAM-SPEC-INT-012-IdleDemoAndContextualHelp/IdleDemoAndContextualHelp.spec-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-SPEC-INT-012-POS",
+      "input_action": "Leave cabinet idle until demo starts, open Help, then return to the saved player profile",
+      "expected": "Idle demo and contextual help",
+      "verification": "Compare captured browser trace/state/diagnostic with the expected result. Retain release digest, fixture digest and run ID.",
+      "validation": "Confirm the player or maintainer can complete this node's stated goal.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-SPEC-INT-012-NEG",
+      "input_action": "Repeat the named workflow with the explicit failure fixture: Demo never overwrites profile score",
+      "expected": "Demo never overwrites profile score. Record the rejection before any affected persistent state becomes current.",
+      "verification": "Inspect expected diagnostic, denied action or failed suite and its evidence.",
+      "validation": "Intended user can identify the failure and available recovery action.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-04-CabinetSession/CabinetSession.feat-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

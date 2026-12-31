@@ -1,0 +1,28 @@
+{
+  "id": "HAM-MOTI-04",
+  "class": "moti",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/LocalResilience.moti-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-MOTI-04-POS",
+      "input_action": "Complete fixture. Install all required assets, disable networking, launch, open help, save, close and resume.",
+      "expected": "Gameplay and help load locally, and resumed canonical state and scores match the saved values.",
+      "verification": "Capture actual output, build/browser identities and checkpoint or diagnostic comparisons.",
+      "validation": "Observe the player or maintainer completing this stated goal without undocumented intervention.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-MOTI-04-NEG",
+      "input_action": "Controlled failure fixture. Remove a required cached asset before offline launch.",
+      "expected": "Identify the missing asset, avoid simulation start, and preserve the previous save.",
+      "verification": "Check exact affected resource, failure status, state preservation and failed parent acceptance where required.",
+      "validation": "The intended user understands the failure and can choose the documented recovery path.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult.strat-0.0.1.md",
+    "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/ServiceNetworkLoss.driv-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

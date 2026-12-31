@@ -1,0 +1,28 @@
+{
+  "id": "HAM-MOTI-08",
+  "class": "moti",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/GovernedWorkforce.moti-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-MOTI-08-POS",
+      "input_action": "Complete fixture. Assign a documented game change with fixed source base, allowed files and acceptance tests; reconstruct its result independently.",
+      "expected": "Only allowed files change, reconstruction matches the candidate, and an independent review records the acceptance decision.",
+      "verification": "Capture actual output, build/browser identities and checkpoint or diagnostic comparisons.",
+      "validation": "Observe the player or maintainer completing this stated goal without undocumented intervention.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-MOTI-08-NEG",
+      "input_action": "Controlled failure fixture. Return an out-of-scope change or claim tests passed without run evidence.",
+      "expected": "Review blocks acceptance, identifies the scope or evidence gap and retains the task as unresolved.",
+      "verification": "Check exact affected resource, failure status, state preservation and failed parent acceptance where required.",
+      "validation": "The intended user understands the failure and can choose the documented recovery path.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/ContinuouslyVerifiedGameEngineering.strat-0.0.1.md",
+    "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/UnmanagedDelegation.driv-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

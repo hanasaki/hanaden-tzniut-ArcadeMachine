@@ -1,0 +1,97 @@
+# <type>(<scope>): <verb> <object> (<= 74 chars, imperative, no period)
+# e.g. feat(auth): add JWT refresh token rotation
+# scope: noun -- component, module, layer, or subsystem
+# MUST: use the same UUIDv7 generated data for all uses in same commit
+# MUST: UUIDv7 data MUST be generated live with real system data at time
+#       of commit. No fabrication. No placeholders.
+
+# *** REQUIRED BLANK LINE ABOVE ***
+UUIDv7:
+Hanaden.UUID:
+Parent-Commit:
+
+# WHY: Root cause, constraint, or gap addressed (max 210 chars).
+# WHAT: Concrete changes -- interfaces, components, behaviors modified.
+# IMPACTED COMPONENTS:
+#   - <component>: <what changed>
+#   - <component>: <what changed>
+
+# BREAKING CHANGE: <what breaks, why, migration path (optional)>
+# Closes: #<n>                      -- auto-close issue on merge
+# Ref: <type>:<id-or-path>          -- traceability, repeatable
+#   e.g. Ref: bug:456
+#        Ref: feat:oauth-flow
+#        Ref: spec:auth-api-v2
+#        Ref: spec:0200-uuid-format
+#        Ref: doc:docs/architecture/system-design.md
+#        Ref: rfc:9562#s6.2
+
+# ---------------------------------------------------------------------
+# IDENTITY INVARIANT (MANDATORY):
+# Exactly ONE trailer line matching git config. AI MUST NEVER hallucinate,
+# fabricate, or substitute identities, and NEVER add Co-authored-by or
+# Reviewed-by with AI names or generated email addresses.
+# ---------------------------------------------------------------------
+# Signed-off-by: Frederick Bloom <devlabs@hanaden.com>
+# Co-authored-by: Name <email>
+# Reviewed-by: Name <email>
+
+# =====================================================================
+# SELF-CONTAINED HANADEN HYBRID UUIDv7 SPECIFICATION (RFC 9562 s6.2)
+# =====================================================================
+# TIME BASE INVARIANT (MANDATORY):
+# Both UUIDv7 and Hanaden.UUID MUST be minted in ABSOLUTE ZULU (UTC, +00:00).
+# NEVER use local system timezone time (e.g. EST/EDT).
+# Timestamp source MUST be live OS clock: `date -u +%Y%m%d-%H%M%S-%6N`.
+#
+# EQUIVALENCE & UNIFIED MINT:
+# Hanaden.UUID takes the EXACT SAME UUIDv7 value and appends the commit
+# slug and class. Both lines share identical UTC date, time, microseconds,
+# version nibble (7xxx), variant nibble (Nxxx), and 12-hex payload:
+#
+# 1. UUIDv7 (Method 3 sub-ms format, 36 chars):
+#      YYYYMMDD-HHMMSS-uuuuuu-7xxx-Nxxx-xxxxxxxxxxxx
+#    Example:
+#      20261124-063224-360374-7a2c-aa56-b159a4bdf5d6
+#
+# 2. Hanaden.UUID (Extended with commit-relevant slug & class):
+#      YYYYMMDD-HHMMSS-uuuuuu-7xxx-Nxxx-xxxxxxxxxxxx-<CommitSlug>.<class>
+#    Example:
+#      20261124-063224-360374-7a2c-aa56-b159a4bdf5d6-InitGitops.commit
+#
+# 3. Standard RFC 9562 128-bit Hex Representation (for external tools):
+#      unix_ts_ms(12hex) - 7xxx(4hex) - Nxxx(4hex) - payload(12hex)
+#      unix_ts_ms = epoch_seconds(Zulu) * 1000 + floor(uuuuuu / 1000)
+#      01a20c41-6e28-7a2c-aa56-b159a4bdf5d6 (same mint as above)
+#
+# 4. Field Breakdown & Nibbles:
+#    - YYYYMMDD-HHMMSS = Absolute Zulu (UTC) date-time.
+#    - uuuuuu          = UTC microseconds (sub-ms precision, 6 digits).
+#    - 7xxx            = UUIDv7 ver nibble 7 (0111) + 12-bit rand_a.
+#    - Nxxx            = Variant bits 10 + 14-bit rand_b_hi. N in [8,9,a,b].
+#    - xxxxxxxxxxxx    = 12 hex chars CSPRNG (48-bit rand_b_lo).
+#    - CommitSlug      = PascalCase semantic commit name (<= 30 chars).
+#    - class           = 'commit' (or chronicle class: collab, arch, etc.).
+#    - Max total length: 249 chars. Printable ASCII only.
+#
+# 5. Minting One-Liner (Generates live Zulu UUIDv7, Hanaden.UUID & Parent):
+#    python3 -c "import os,datetime,subprocess; now=datetime.datetime.now(datetime.timezone.utc); us=now.microsecond; r=os.urandom(10); base=f'{now.strftime(\"%Y%m%d-%H%M%S\")}-{us:06d}-7{r[:2].hex()[:3]}-{[8,9,10,11][r[2]>>6]:x}{r[2:4].hex()[:3]}-{r[4:10].hex()}'; p=subprocess.check_output(['git','rev-parse','HEAD']).decode().strip() if os.path.exists('.git') else '0'*40; print(f'UUIDv7:        {base}'); print(f'Hanaden.UUID:  {base}-<CommitSlug>.commit'); print(f'Parent-Commit: {p}')"
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# All lines wrap at 74 chars max. All content printable ASCII only
+# (0x20-0x7E + 0x0A). No Unicode, no emoji, no ANSI escape codes.
+# ---------------------------------------------------------------------
+# Type Reference:
+#   feat:     New feature                  (MINOR version bump)
+#   fix:      Bug fix                      (PATCH version bump)
+#   docs:     Documentation only
+#   style:    Formatting, whitespace       (no logic change)
+#   refactor: Code restructure             (no bug fix or feature)
+#   perf:     Performance improvement
+#   test:     Add or correct tests
+#   build:    Build tools, deps, bundle config
+#   ci:       CI workflow changes
+#   chore:    Housekeeping                 (no source or test change)
+#   revert:   Revert a prior commit
+# ---------------------------------------------------------------------

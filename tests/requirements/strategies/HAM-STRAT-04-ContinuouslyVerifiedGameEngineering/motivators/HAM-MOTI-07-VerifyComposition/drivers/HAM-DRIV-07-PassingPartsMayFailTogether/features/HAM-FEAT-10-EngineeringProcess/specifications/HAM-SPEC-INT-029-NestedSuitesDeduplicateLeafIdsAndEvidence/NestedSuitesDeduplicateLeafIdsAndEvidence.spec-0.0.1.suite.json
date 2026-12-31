@@ -1,0 +1,27 @@
+{
+  "id": "HAM-SPEC-INT-029",
+  "class": "spec",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/specifications/HAM-SPEC-INT-029-NestedSuitesDeduplicateLeafIdsAndEvidence/NestedSuitesDeduplicateLeafIdsAndEvidence.spec-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-SPEC-INT-029-POS",
+      "input_action": "Compose two child suites sharing one test execution ID and one suite with a missing required result",
+      "expected": "Nested suites deduplicate leaf IDs and evidence",
+      "verification": "Compare captured browser trace/state/diagnostic with the expected result. Retain release digest, fixture digest and run ID.",
+      "validation": "Confirm the player or maintainer can complete this node's stated goal.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-SPEC-INT-029-NEG",
+      "input_action": "Repeat the named workflow with the explicit failure fixture: Duplicate count or absent required leaf fails rollup",
+      "expected": "Duplicate count or absent required leaf fails rollup. Record the rejection before any affected persistent state becomes current.",
+      "verification": "Inspect expected diagnostic, denied action or failed suite and its evidence.",
+      "validation": "Intended user can identify the failure and available recovery action.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/EngineeringProcess.feat-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

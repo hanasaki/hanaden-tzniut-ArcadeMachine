@@ -1,0 +1,27 @@
+{
+  "id": "HAM-SPEC-INT-020",
+  "class": "spec",
+  "source": "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-05-SafeCartridgeEcosystem/drivers/HAM-DRIV-05-UntrustedInputsAndPackages/features/HAM-FEAT-07-ContentAndTechnicalSecurity/specifications/HAM-SPEC-INT-020-BoundedExtractionDecompression/BoundedExtractionDecompression.spec-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-SPEC-INT-020-POS",
+      "input_action": "Import bounded archive fixtures followed by traversal, symbolic-link and excessive-expansion fixtures",
+      "expected": "Bounded extraction/decompression",
+      "verification": "Compare captured browser trace/state/diagnostic with the expected result. Retain release digest, fixture digest and run ID.",
+      "validation": "Confirm the player or maintainer can complete this node's stated goal.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-SPEC-INT-020-NEG",
+      "input_action": "Repeat the named workflow with the explicit failure fixture: Traversal, symlink, archive bombs rejected",
+      "expected": "Traversal, symlink, archive bombs rejected. Record the rejection before any affected persistent state becomes current.",
+      "verification": "Inspect expected diagnostic, denied action or failed suite and its evidence.",
+      "validation": "Intended user can identify the failure and available recovery action.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-05-SafeCartridgeEcosystem/drivers/HAM-DRIV-05-UntrustedInputsAndPackages/features/HAM-FEAT-07-ContentAndTechnicalSecurity/ContentAndTechnicalSecurity.feat-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

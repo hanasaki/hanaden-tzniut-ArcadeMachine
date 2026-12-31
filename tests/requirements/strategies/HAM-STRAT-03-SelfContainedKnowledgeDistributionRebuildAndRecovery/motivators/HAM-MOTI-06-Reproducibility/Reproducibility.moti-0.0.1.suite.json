@@ -1,0 +1,28 @@
+{
+  "id": "HAM-MOTI-06",
+  "class": "moti",
+  "source": "specs/strategies/HAM-STRAT-03-SelfContainedKnowledgeDistributionRebuildAndRecovery/motivators/HAM-MOTI-06-Reproducibility/Reproducibility.moti-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-MOTI-06-POS",
+      "input_action": "Complete fixture. Export the game sources, schemas, cartridge source and replay; reconstruct in a clean offline directory.",
+      "expected": "The reconstructed inventory and replay checkpoints match the manifest and both recorded digests.",
+      "verification": "Capture actual output, build/browser identities and checkpoint or diagnostic comparisons.",
+      "validation": "Observe the player or maintainer completing this stated goal without undocumented intervention.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-MOTI-06-NEG",
+      "input_action": "Controlled failure fixture. Alter one exported file or omit its schema.",
+      "expected": "Verification identifies the affected file and prevents a complete-recovery claim.",
+      "verification": "Check exact affected resource, failure status, state preservation and failed parent acceptance where required.",
+      "validation": "The intended user understands the failure and can choose the documented recovery path.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-03-SelfContainedKnowledgeDistributionRebuildAndRecovery/SelfContainedKnowledgeDistributionRebuildAndRecovery.strat-0.0.1.md",
+    "specs/strategies/HAM-STRAT-03-SelfContainedKnowledgeDistributionRebuildAndRecovery/motivators/HAM-MOTI-06-Reproducibility/drivers/HAM-DRIV-06-LostCodeContext/LostCodeContext.driv-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

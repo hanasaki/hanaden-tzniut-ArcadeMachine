@@ -1,0 +1,27 @@
+{
+  "id": "HAM-STRAT-05",
+  "class": "strat",
+  "source": "specs/strategies/HAM-STRAT-05-ContentRightsSoftwareAndGameStateIntegrity/ContentRightsSoftwareAndGameStateIntegrity.strat-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-STRAT-05-POS",
+      "input_action": "Complete fixture. Load a lawful reviewed cartridge with a valid manifest and bounded game data.",
+      "expected": "Admission succeeds and execution stays within the declared capabilities and resource limits.",
+      "verification": "Capture actual output, build/browser identities and checkpoint or diagnostic comparisons.",
+      "validation": "Observe the player or maintainer completing this stated goal without undocumented intervention.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-STRAT-05-NEG",
+      "input_action": "Controlled failure fixture. Submit a malformed archive with traversal paths or denied content.",
+      "expected": "Admission reports the offending entry, installs no ready cartridge and performs no access outside its storage boundary.",
+      "verification": "Check exact affected resource, failure status, state preservation and failed parent acceptance where required.",
+      "validation": "The intended user understands the failure and can choose the documented recovery path.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-05-ContentRightsSoftwareAndGameStateIntegrity/motivators/HAM-MOTI-10-DistributionCompatibility/DistributionCompatibility.moti-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

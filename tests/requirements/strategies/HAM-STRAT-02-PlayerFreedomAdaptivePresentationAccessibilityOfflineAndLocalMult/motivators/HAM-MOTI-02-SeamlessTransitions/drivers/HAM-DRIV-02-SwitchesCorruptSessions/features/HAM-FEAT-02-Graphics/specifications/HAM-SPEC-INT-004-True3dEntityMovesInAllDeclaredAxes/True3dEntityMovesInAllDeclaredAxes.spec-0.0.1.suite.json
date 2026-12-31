@@ -1,0 +1,27 @@
+{
+  "id": "HAM-SPEC-INT-004",
+  "class": "spec",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-02-SeamlessTransitions/drivers/HAM-DRIV-02-SwitchesCorruptSessions/features/HAM-FEAT-02-Graphics/specifications/HAM-SPEC-INT-004-True3dEntityMovesInAllDeclaredAxes/True3dEntityMovesInAllDeclaredAxes.spec-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-SPEC-INT-004-POS",
+      "input_action": "Apply simultaneous x/y/z motion to one entity in a bounded 3D world",
+      "expected": "True 3D entity moves in all declared axes",
+      "verification": "Compare captured browser trace/state/diagnostic with the expected result. Retain release digest, fixture digest and run ID.",
+      "validation": "Confirm the player or maintainer can complete this node's stated goal.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-SPEC-INT-004-NEG",
+      "input_action": "Repeat the named workflow with the explicit failure fixture: Invalid dimension migration rolls back",
+      "expected": "Invalid dimension migration rolls back. Record the rejection before any affected persistent state becomes current.",
+      "verification": "Inspect expected diagnostic, denied action or failed suite and its evidence.",
+      "validation": "Intended user can identify the failure and available recovery action.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-02-SeamlessTransitions/drivers/HAM-DRIV-02-SwitchesCorruptSessions/features/HAM-FEAT-02-Graphics/Graphics.feat-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

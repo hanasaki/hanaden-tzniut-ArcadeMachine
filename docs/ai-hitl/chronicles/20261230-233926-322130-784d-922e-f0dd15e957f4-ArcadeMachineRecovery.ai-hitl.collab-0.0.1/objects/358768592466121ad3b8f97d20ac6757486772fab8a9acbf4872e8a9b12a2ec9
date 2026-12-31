@@ -1,0 +1,7 @@
+You’re using **Codex inside ChatGPT**, in your **Hanaden - Tzniut Game Arcade** project.
+
+- **ChatGPT** is the browser interface where we’re talking.
+- **Codex** is the coding agent answering you.
+- **The cloud workspace** is where my shell commands run and where I inspected the Git trees. Those paths are on the remote workspace, not on your Debian machine.
+
+So the directory listing came from a **Codex cloud workspace accessed through this ChatGPT conversation**. Your local Codex CLI and VS Code extension were not involved.

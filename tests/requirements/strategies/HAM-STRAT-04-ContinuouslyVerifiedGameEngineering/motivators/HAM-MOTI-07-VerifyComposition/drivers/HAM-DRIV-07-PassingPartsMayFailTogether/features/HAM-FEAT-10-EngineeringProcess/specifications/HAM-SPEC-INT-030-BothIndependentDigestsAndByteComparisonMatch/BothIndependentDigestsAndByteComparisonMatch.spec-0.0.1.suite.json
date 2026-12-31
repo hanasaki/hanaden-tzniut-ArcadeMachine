@@ -1,0 +1,27 @@
+{
+  "id": "HAM-SPEC-INT-030",
+  "class": "spec",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/specifications/HAM-SPEC-INT-030-BothIndependentDigestsAndByteComparisonMatch/BothIndependentDigestsAndByteComparisonMatch.spec-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-SPEC-INT-030-POS",
+      "input_action": "Reconstruct the same artifact independently; compare every byte and two independently computed digests",
+      "expected": "Both independent digests and byte comparison match",
+      "verification": "Compare captured browser trace/state/diagnostic with the expected result. Retain release digest, fixture digest and run ID.",
+      "validation": "Confirm the player or maintainer can complete this node's stated goal.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-SPEC-INT-030-NEG",
+      "input_action": "Repeat the named workflow with the explicit failure fixture: Single altered artifact fails reconstruction gate",
+      "expected": "Single altered artifact fails reconstruction gate. Record the rejection before any affected persistent state becomes current.",
+      "verification": "Inspect expected diagnostic, denied action or failed suite and its evidence.",
+      "validation": "Intended user can identify the failure and available recovery action.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/EngineeringProcess.feat-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

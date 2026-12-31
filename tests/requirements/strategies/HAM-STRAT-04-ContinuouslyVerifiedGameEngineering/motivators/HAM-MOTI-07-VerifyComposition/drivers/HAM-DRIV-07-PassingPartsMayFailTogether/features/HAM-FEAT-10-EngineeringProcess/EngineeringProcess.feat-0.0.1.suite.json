@@ -1,0 +1,30 @@
+{
+  "id": "HAM-FEAT-10",
+  "class": "feat",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/EngineeringProcess.feat-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-FEAT-10-POS",
+      "input_action": "Qualified browser game build, admitted original cartridge and saved replay; Exercise each owned atomic specification with its positive fixture: Scoped child can reconstruct candidate from exact base; Nested suites deduplicate leaf IDs and evidence; Both independent digests and byte comparison match.",
+      "expected": "Exercise each owned atomic specification with its positive fixture: Scoped child can reconstruct candidate from exact base; Nested suites deduplicate leaf IDs and evidence; Both independent digests and byte comparison match.",
+      "verification": "Retain build digest, actual outcome and comparison with this oracle.",
+      "validation": "Confirm the player or maintainer can complete this node's stated goal.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-FEAT-10-NEG",
+      "input_action": "Same build and controlled failure fixture; Repeat with the recorded negative fixtures: Unauthorized path or absent independent review blocks; Duplicate count or absent required leaf fails rollup; Single altered artifact fails reconstruction gate.",
+      "expected": "Failure remains observable and the required acceptance condition does not pass. Preserve previous saved state.",
+      "verification": "Inspect expected diagnostic, denied action or failed suite and its evidence.",
+      "validation": "Intended user can identify the failure and available recovery action.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/PassingPartsMayFailTogether.driv-0.0.1.md",
+    "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/specifications/HAM-SPEC-INT-028-ScopedChildCanReconstructCandidateFromExactBase/ScopedChildCanReconstructCandidateFromExactBase.spec-0.0.1.md",
+    "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/specifications/HAM-SPEC-INT-029-NestedSuitesDeduplicateLeafIdsAndEvidence/NestedSuitesDeduplicateLeafIdsAndEvidence.spec-0.0.1.md",
+    "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/specifications/HAM-SPEC-INT-030-BothIndependentDigestsAndByteComparisonMatch/BothIndependentDigestsAndByteComparisonMatch.spec-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

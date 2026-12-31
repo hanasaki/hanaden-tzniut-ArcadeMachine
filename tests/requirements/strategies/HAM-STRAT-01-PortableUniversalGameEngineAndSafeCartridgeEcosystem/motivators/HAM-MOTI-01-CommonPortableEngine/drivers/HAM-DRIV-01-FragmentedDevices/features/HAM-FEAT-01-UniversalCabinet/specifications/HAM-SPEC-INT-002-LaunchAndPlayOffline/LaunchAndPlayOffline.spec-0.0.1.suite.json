@@ -1,0 +1,27 @@
+{
+  "id": "HAM-SPEC-INT-002",
+  "class": "spec",
+  "source": "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/drivers/HAM-DRIV-01-FragmentedDevices/features/HAM-FEAT-01-UniversalCabinet/specifications/HAM-SPEC-INT-002-LaunchAndPlayOffline/LaunchAndPlayOffline.spec-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-SPEC-INT-002-POS",
+      "input_action": "Install a valid cartridge, disable networking, reload the browser and play 60 ticks",
+      "expected": "Launch and play offline",
+      "verification": "Compare captured browser trace/state/diagnostic with the expected result. Retain release digest, fixture digest and run ID.",
+      "validation": "Confirm the player or maintainer can complete this node's stated goal.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-SPEC-INT-002-NEG",
+      "input_action": "Repeat the named workflow with the explicit failure fixture: Missing cache explicitly reports unavailable",
+      "expected": "Missing cache explicitly reports unavailable. Record the rejection before any affected persistent state becomes current.",
+      "verification": "Inspect expected diagnostic, denied action or failed suite and its evidence.",
+      "validation": "Intended user can identify the failure and available recovery action.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/drivers/HAM-DRIV-01-FragmentedDevices/features/HAM-FEAT-01-UniversalCabinet/UniversalCabinet.feat-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

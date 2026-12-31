@@ -1,0 +1,29 @@
+{
+  "id": "HAM-DRIV-03",
+  "class": "driv",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-03-PlayerControlAndInclusion/drivers/HAM-DRIV-03-DiversePlayersScreens/DiversePlayersScreens.driv-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-DRIV-03-POS",
+      "input_action": "Complete fixture. Map keyboard and touch actions, resize landscape and portrait, then request the audio probe by user gesture.",
+      "expected": "Equivalent logical actions occur, controls remain reachable, gameplay fits the safe area, and the probe is audible when enabled.",
+      "verification": "Capture actual output, build/browser identities and checkpoint or diagnostic comparisons.",
+      "validation": "Observe the player or maintainer completing this stated goal without undocumented intervention.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-DRIV-03-NEG",
+      "input_action": "Controlled failure fixture. Disconnect the active controller and block audio permission.",
+      "expected": "Release held actions, offer reachable alternative controls and an audio recovery action, and retain playable state.",
+      "verification": "Check exact affected resource, failure status, state preservation and failed parent acceptance where required.",
+      "validation": "The intended user understands the failure and can choose the documented recovery path.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-03-PlayerControlAndInclusion/PlayerControlAndInclusion.moti-0.0.1.md",
+    "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-03-PlayerControlAndInclusion/drivers/HAM-DRIV-03-DiversePlayersScreens/features/HAM-FEAT-03-InputAudio/InputAudio.feat-0.0.1.md",
+    "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-04-CabinetSession/CabinetSession.feat-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

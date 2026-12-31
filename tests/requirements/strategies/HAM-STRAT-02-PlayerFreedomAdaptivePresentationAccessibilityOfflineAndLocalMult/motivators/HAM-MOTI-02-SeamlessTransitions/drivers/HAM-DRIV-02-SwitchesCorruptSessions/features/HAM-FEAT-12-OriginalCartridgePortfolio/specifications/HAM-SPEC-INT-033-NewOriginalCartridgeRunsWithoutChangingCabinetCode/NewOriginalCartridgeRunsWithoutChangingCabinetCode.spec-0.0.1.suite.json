@@ -1,0 +1,27 @@
+{
+  "id": "HAM-SPEC-INT-033",
+  "class": "spec",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-02-SeamlessTransitions/drivers/HAM-DRIV-02-SwitchesCorruptSessions/features/HAM-FEAT-12-OriginalCartridgePortfolio/specifications/HAM-SPEC-INT-033-NewOriginalCartridgeRunsWithoutChangingCabinetCode/NewOriginalCartridgeRunsWithoutChangingCabinetCode.spec-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-SPEC-INT-033-POS",
+      "input_action": "Load a newly authored data-only cartridge using existing cabinet interfaces, then try a prohibited host call",
+      "expected": "New original cartridge runs without changing cabinet code",
+      "verification": "Compare captured browser trace/state/diagnostic with the expected result. Retain release digest, fixture digest and run ID.",
+      "validation": "Confirm the player or maintainer can complete this node's stated goal.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-SPEC-INT-033-NEG",
+      "input_action": "Repeat the named workflow with the explicit failure fixture: Attempt to invoke arbitrary host code rejected",
+      "expected": "Attempt to invoke arbitrary host code rejected. Record the rejection before any affected persistent state becomes current.",
+      "verification": "Inspect expected diagnostic, denied action or failed suite and its evidence.",
+      "validation": "Intended user can identify the failure and available recovery action.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-02-SeamlessTransitions/drivers/HAM-DRIV-02-SwitchesCorruptSessions/features/HAM-FEAT-12-OriginalCartridgePortfolio/OriginalCartridgePortfolio.feat-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

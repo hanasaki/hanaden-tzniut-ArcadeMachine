@@ -1,0 +1,15 @@
+{
+  "contract_structure": "PASS",
+  "counts": {
+    "strat": 6,
+    "moti": 10,
+    "driv": 10,
+    "feat": 12,
+    "spec": 34
+  },
+  "case_count": 144,
+  "game_runtime_execution": "NOT RUN",
+  "verification": "NOT RUN",
+  "validation": "NOT RUN",
+  "rollup_rule": "Run each node own suite and reference child executions by unique execution identity. Missing or failed required evidence leaves the parent unqualified."
+}

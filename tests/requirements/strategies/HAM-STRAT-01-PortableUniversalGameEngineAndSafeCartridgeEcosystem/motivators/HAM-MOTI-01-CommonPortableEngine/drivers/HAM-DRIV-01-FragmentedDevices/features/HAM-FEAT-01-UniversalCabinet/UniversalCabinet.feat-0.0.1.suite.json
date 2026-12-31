@@ -1,0 +1,29 @@
+{
+  "id": "HAM-FEAT-01",
+  "class": "feat",
+  "source": "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/drivers/HAM-DRIV-01-FragmentedDevices/features/HAM-FEAT-01-UniversalCabinet/UniversalCabinet.feat-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-FEAT-01-POS",
+      "input_action": "Qualified browser game build, admitted original cartridge and saved replay; Exercise each owned atomic specification with its positive fixture: Same replay matches native/WASM canonical hashes; Launch and play offline.",
+      "expected": "Exercise each owned atomic specification with its positive fixture: Same replay matches native/WASM canonical hashes; Launch and play offline.",
+      "verification": "Retain build digest, actual outcome and comparison with this oracle.",
+      "validation": "Confirm the player or maintainer can complete this node's stated goal.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-FEAT-01-NEG",
+      "input_action": "Same build and controlled failure fixture; Repeat with the recorded negative fixtures: Reject incompatible replay or diverged state; Missing cache explicitly reports unavailable.",
+      "expected": "Failure remains observable and the required acceptance condition does not pass. Preserve previous saved state.",
+      "verification": "Inspect expected diagnostic, denied action or failed suite and its evidence.",
+      "validation": "Intended user can identify the failure and available recovery action.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/drivers/HAM-DRIV-01-FragmentedDevices/FragmentedDevices.driv-0.0.1.md",
+    "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/drivers/HAM-DRIV-01-FragmentedDevices/features/HAM-FEAT-01-UniversalCabinet/specifications/HAM-SPEC-INT-001-SameReplayMatchesNativeWasmCanonicalHashes/SameReplayMatchesNativeWasmCanonicalHashes.spec-0.0.1.md",
+    "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/drivers/HAM-DRIV-01-FragmentedDevices/features/HAM-FEAT-01-UniversalCabinet/specifications/HAM-SPEC-INT-002-LaunchAndPlayOffline/LaunchAndPlayOffline.spec-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}

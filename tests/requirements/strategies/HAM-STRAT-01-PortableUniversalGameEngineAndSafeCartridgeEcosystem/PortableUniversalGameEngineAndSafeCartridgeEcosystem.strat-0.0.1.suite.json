@@ -1,0 +1,28 @@
+{
+  "id": "HAM-STRAT-01",
+  "class": "strat",
+  "source": "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/PortableUniversalGameEngineAndSafeCartridgeEcosystem.strat-0.0.1.md",
+  "cases": [
+    {
+      "case_id": "HAM-STRAT-01-POS",
+      "input_action": "Complete fixture. Replay the same seed and logical action stream on each qualified browser.",
+      "expected": "Canonical state digests match at every checkpoint and all required actions remain available.",
+      "verification": "Capture actual output, build/browser identities and checkpoint or diagnostic comparisons.",
+      "validation": "Observe the player or maintainer completing this stated goal without undocumented intervention.",
+      "status": "NOT RUN"
+    },
+    {
+      "case_id": "HAM-STRAT-01-NEG",
+      "input_action": "Controlled failure fixture. Open the game in a browser missing a required capability.",
+      "expected": "Display the missing capability and block affected play before changing saved state.",
+      "verification": "Check exact affected resource, failure status, state preservation and failed parent acceptance where required.",
+      "validation": "The intended user understands the failure and can choose the documented recovery path.",
+      "status": "NOT RUN"
+    }
+  ],
+  "related_sources": [
+    "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/CommonPortableEngine.moti-0.0.1.md",
+    "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-05-SafeCartridgeEcosystem/SafeCartridgeEcosystem.moti-0.0.1.md"
+  ],
+  "execution_status": "NOT RUN"
+}
