@@ -1,0 +1,18 @@
+{
+  "id": "HAM-STRAT-01",
+  "class": "strat",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/PortableUniversalGameEngineAndSafeCartridgeEcosystem.strat-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-STRAT-01-POS", "input_action": "Run qualified native and browser original reference, then admitted HGL version with same seed and logical input.", "expected": "Canonical state/effects agree across targets; independent admission and offline play accepted.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-STRAT-01-NEG", "input_action": "Present altered cartridge or divergence in same replay.", "expected": "Reject altered source or hold parity qualification; previous state intact.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-STRAT-01-EDGE", "input_action": "Select target without approved adapter.", "expected": "Capability unavailable, no support claim.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": null,
+  "owned_children": ["specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/CommonPortableEngine.moti-0.0.2.md", "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-05-SafeCartridgeEcosystem/SafeCartridgeEcosystem.moti-0.0.2.md"],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/CommonPortableEngine.moti-0.0.2.md", "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-05-SafeCartridgeEcosystem/SafeCartridgeEcosystem.moti-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

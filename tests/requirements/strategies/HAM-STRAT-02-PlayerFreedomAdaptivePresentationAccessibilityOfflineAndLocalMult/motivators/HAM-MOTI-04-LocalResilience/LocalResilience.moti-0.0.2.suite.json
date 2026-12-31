@@ -1,0 +1,18 @@
+{
+  "id": "HAM-MOTI-04",
+  "class": "moti",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/LocalResilience.moti-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-MOTI-04-POS", "input_action": "Disable network after admitted install; alter setting, save and resume offline.", "expected": "State/revision and replay recovered, catalog/help accessible.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-04-NEG", "input_action": "Quota/write failure or stale request.", "expected": "Prior durable revision intact, explicit error.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-04-EDGE", "input_action": "Offline catalog contains no matches.", "expected": "Empty result, no external fetch or implicit execution.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult.strat-0.0.2.md",
+  "owned_children": ["specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/ServiceNetworkLoss.driv-0.0.2.md"],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/ServiceNetworkLoss.driv-0.0.2.md", "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult.strat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

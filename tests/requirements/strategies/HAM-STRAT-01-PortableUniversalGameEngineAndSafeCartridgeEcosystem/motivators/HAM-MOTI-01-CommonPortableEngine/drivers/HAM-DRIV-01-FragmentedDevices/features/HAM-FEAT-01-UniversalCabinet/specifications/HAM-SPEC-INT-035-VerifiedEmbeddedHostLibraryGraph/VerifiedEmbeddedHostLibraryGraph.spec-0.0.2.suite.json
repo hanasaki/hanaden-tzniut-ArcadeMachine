@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-035",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/drivers/HAM-DRIV-01-FragmentedDevices/features/HAM-FEAT-01-UniversalCabinet/specifications/HAM-SPEC-INT-035-VerifiedEmbeddedHostLibraryGraph/VerifiedEmbeddedHostLibraryGraph.spec-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-035-POS", "input_action": "Load valid declared registry and comparable logical cells.", "expected": "Verified graph and generation; no external library pack.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-035-NEG", "input_action": "Cycle, duplicate, bad digest/signature/import/ABI or revoked cell.", "expected": "Reject; previous still-authorized graph or fail closed.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-035-EDGE", "input_action": "Init/resource failure after staging.", "expected": "No partial activation.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/drivers/HAM-DRIV-01-FragmentedDevices/features/HAM-FEAT-01-UniversalCabinet/UniversalCabinet.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-01-CommonPortableEngine/drivers/HAM-DRIV-01-FragmentedDevices/features/HAM-FEAT-01-UniversalCabinet/UniversalCabinet.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

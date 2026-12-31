@@ -1,15 +1,15 @@
 {
-  "contract_structure": "PASS",
-  "counts": {
-    "strat": 6,
-    "moti": 10,
-    "driv": 10,
-    "feat": 12,
-    "spec": 34
-  },
-  "case_count": 144,
+  "version": "0.0.2",
+  "contract_structure": "STATIC DOCUMENT RECONCILIATION; INDEPENDENT AUDIT PENDING",
+  "counts": {"strat": 6, "moti": 10, "driv": 10, "feat": 14, "spec": 49},
+  "node_count": 89,
+  "case_count": 267,
+  "inherited_node_count": 72,
+  "inherited_positive_negative_case_count": 144,
   "game_runtime_execution": "NOT RUN",
   "verification": "NOT RUN",
   "validation": "NOT RUN",
-  "rollup_rule": "Run each node own suite and reference child executions by unique execution identity. Missing or failed required evidence leaves the parent unqualified."
+  "implementation": "BLOCKED",
+  "rollup_rule": "Run own suite and explicitly enrolled owned children and required dependencies. Freeze unique expected leaf identities by vector/spec revision/build/target/fixture within a qualification run; shared evidence references deduplicate, repeated or unexpected actual executions block even if passing, and retries remain separate work ledger records. Conditional/deferred scope requires separate approval. Impact-only cross-references do not imply ownership or execution order. Missing or failed required evidence leaves the parent unqualified.",
+  "tooling_note": "Legacy Python scripts are historical and unapproved; do not run. Future authorized Bash or Rust/ZScript replacement and independent qualification needed."
 }

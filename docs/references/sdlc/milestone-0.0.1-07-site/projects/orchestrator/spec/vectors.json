@@ -1,0 +1,32 @@
+[
+  {
+    "case": "ORCHESTRATOR-T01",
+    "given": "Simulate a consumer with Pending provider",
+    "expect": "UNIMPLEMENTED"
+  },
+  {
+    "case": "ORCHESTRATOR-T02",
+    "given": "swarm-a claims with no catalog",
+    "expect": "CATALOG_REQUIRED and no assigned owner"
+  },
+  {
+    "case": "ORCHESTRATOR-T03",
+    "given": "Attempt commit in Red",
+    "expect": "OPERATION_DENIED"
+  },
+  {
+    "case": "ORCHESTRATOR-T04",
+    "given": "Nonowner asks to inspect",
+    "expect": "NOT_OWNER"
+  },
+  {
+    "case": "ORCHESTRATOR-T05",
+    "given": "Review binds token and trusted host commits unchanged tree",
+    "expect": "New commit SHA"
+  },
+  {
+    "case": "ORCHESTRATOR-T06",
+    "given": "Release parent with an unreleased child",
+    "expect": "Blocked before integration"
+  }
+]

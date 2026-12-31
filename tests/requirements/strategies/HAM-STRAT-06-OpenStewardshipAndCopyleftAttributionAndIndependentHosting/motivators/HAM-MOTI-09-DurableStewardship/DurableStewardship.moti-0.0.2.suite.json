@@ -1,0 +1,18 @@
+{
+  "id": "HAM-MOTI-09",
+  "class": "moti",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-06-OpenStewardshipAndCopyleftAttributionAndIndependentHosting/motivators/HAM-MOTI-09-DurableStewardship/DurableStewardship.moti-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-MOTI-09-POS", "input_action": "Review release manifest with complete licensing/attribution/source.", "expected": "Qualified exact inventory and accessible corresponding source/export.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-09-NEG", "input_action": "Omit notice or include unapproved license.", "expected": "Rights gate denies release.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-09-EDGE", "input_action": "Attribution unknown.", "expected": "Explicit unresolved status; no invented credits.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-06-OpenStewardshipAndCopyleftAttributionAndIndependentHosting/OpenStewardshipAndCopyleftAttributionAndIndependentHosting.strat-0.0.2.md",
+  "owned_children": ["specs/strategies/HAM-STRAT-06-OpenStewardshipAndCopyleftAttributionAndIndependentHosting/motivators/HAM-MOTI-09-DurableStewardship/drivers/HAM-DRIV-09-UntrackedProprietaryForks/UntrackedProprietaryForks.driv-0.0.2.md"],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-06-OpenStewardshipAndCopyleftAttributionAndIndependentHosting/motivators/HAM-MOTI-09-DurableStewardship/drivers/HAM-DRIV-09-UntrackedProprietaryForks/UntrackedProprietaryForks.driv-0.0.2.md", "specs/strategies/HAM-STRAT-06-OpenStewardshipAndCopyleftAttributionAndIndependentHosting/OpenStewardshipAndCopyleftAttributionAndIndependentHosting.strat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-034",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-02-SeamlessTransitions/drivers/HAM-DRIV-02-SwitchesCorruptSessions/features/HAM-FEAT-12-OriginalCartridgePortfolio/specifications/HAM-SPEC-INT-034-LocalChessOpponentMakesLegalMoves/LocalChessOpponentMakesLegalMoves.spec-0.0.2.md",
+  "scope": "Conditional",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-034-POS", "input_action": "Known board fixtures exercise exact legal set and opponent selection.", "expected": "All selected moves legal; expected checkmate/stalemate outcomes.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-034-NEG", "input_action": "Illegal/self-check/out-of-turn input.", "expected": "Reject with state unchanged.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-034-EDGE", "input_action": "Search budget exhausted.", "expected": "Safe bounded valid result or explicit no move; no illegal action.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-02-SeamlessTransitions/drivers/HAM-DRIV-02-SwitchesCorruptSessions/features/HAM-FEAT-12-OriginalCartridgePortfolio/OriginalCartridgePortfolio.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-02-SeamlessTransitions/drivers/HAM-DRIV-02-SwitchesCorruptSessions/features/HAM-FEAT-12-OriginalCartridgePortfolio/OriginalCartridgePortfolio.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

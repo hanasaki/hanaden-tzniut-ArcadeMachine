@@ -1,0 +1,18 @@
+{
+  "id": "HAM-STRAT-05",
+  "class": "strat",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-05-ContentRightsSoftwareAndGameStateIntegrity/ContentRightsSoftwareAndGameStateIntegrity.strat-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-STRAT-05-POS", "input_action": "Run known admitted package offline on qualified native/browser targets and verify platform/rights inventory.", "expected": "Both applicable targets and exact package evidence accepted; no unauthorized ambient access.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-STRAT-05-NEG", "input_action": "Switch to unsafe input, unsupported target or unreviewed dependency.", "expected": "Reject or report unavailable; no release admission and prior state unchanged.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-STRAT-05-EDGE", "input_action": "Browser private/quota denial.", "expected": "Explicit persistence limitation and safe recovery path.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": null,
+  "owned_children": ["specs/strategies/HAM-STRAT-05-ContentRightsSoftwareAndGameStateIntegrity/motivators/HAM-MOTI-10-DistributionCompatibility/DistributionCompatibility.moti-0.0.2.md"],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-05-ContentRightsSoftwareAndGameStateIntegrity/motivators/HAM-MOTI-10-DistributionCompatibility/DistributionCompatibility.moti-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

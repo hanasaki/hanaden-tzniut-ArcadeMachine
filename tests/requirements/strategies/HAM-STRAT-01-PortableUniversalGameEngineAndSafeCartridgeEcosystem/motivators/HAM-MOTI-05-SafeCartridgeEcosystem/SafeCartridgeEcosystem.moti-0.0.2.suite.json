@@ -1,0 +1,18 @@
+{
+  "id": "HAM-MOTI-05",
+  "class": "moti",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-05-SafeCartridgeEcosystem/SafeCartridgeEcosystem.moti-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-MOTI-05-POS", "input_action": "Review and admit known source and rights, compile/load and run allowed effects.", "expected": "Only declared imports and exact identities succeed.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-05-NEG", "input_action": "Alter asset, include native/compiled payload or disallowed capability.", "expected": "Admission denied before execution or state mutation.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-05-EDGE", "input_action": "Cache entry expired.", "expected": "Recompile/verify rather than trust stale cache.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/PortableUniversalGameEngineAndSafeCartridgeEcosystem.strat-0.0.2.md",
+  "owned_children": ["specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-05-SafeCartridgeEcosystem/drivers/HAM-DRIV-05-UntrustedInputsAndPackages/UntrustedInputsAndPackages.driv-0.0.2.md"],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/motivators/HAM-MOTI-05-SafeCartridgeEcosystem/drivers/HAM-DRIV-05-UntrustedInputsAndPackages/UntrustedInputsAndPackages.driv-0.0.2.md", "specs/strategies/HAM-STRAT-01-PortableUniversalGameEngineAndSafeCartridgeEcosystem/PortableUniversalGameEngineAndSafeCartridgeEcosystem.strat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

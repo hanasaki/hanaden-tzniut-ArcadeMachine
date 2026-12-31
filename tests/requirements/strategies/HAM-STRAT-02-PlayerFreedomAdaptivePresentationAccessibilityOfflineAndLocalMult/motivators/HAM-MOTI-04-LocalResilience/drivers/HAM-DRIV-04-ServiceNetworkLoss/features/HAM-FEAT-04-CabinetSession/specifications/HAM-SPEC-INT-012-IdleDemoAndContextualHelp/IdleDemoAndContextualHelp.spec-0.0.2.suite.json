@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-012",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-04-CabinetSession/specifications/HAM-SPEC-INT-012-IdleDemoAndContextualHelp/IdleDemoAndContextualHelp.spec-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-012-POS", "input_action": "At threshold T idle on approved game, open help, then input.", "expected": "Demo starts at T, exact prior score/save and contextual help; exit on input.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-012-NEG", "input_action": "Unreviewed game or missing help asset.", "expected": "No unauthorized demo; explicit unavailable help.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-012-EDGE", "input_action": "T-1 with repeated interruptions.", "expected": "No premature demo or lost progress.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-04-CabinetSession/CabinetSession.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-04-CabinetSession/CabinetSession.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

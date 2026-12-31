@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-043",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/features/HAM-FEAT-13-GovernedWorkforceAndContinuity/specifications/HAM-SPEC-INT-043-RecursiveImpactAndHitlDecisions/RecursiveImpactAndHitlDecisions.spec-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-043-POS", "input_action": "Change fixture atomic spec with cross dependency; compute graph; exercise ordinary and high-impact HITL questions.", "expected": "All affected receipts invalidated and nodes reopened; every question has alternatives, benefit, cost, risk, full blast, unknowns, recommendation and exact owner answer; no implicit approval.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-043-NEG", "input_action": "Missing lateral owner, missing appraisal for any HITL question, unknown approval or self-review.", "expected": "Block; capture unresolved decision.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-043-EDGE", "input_action": "New impact found during reconstruction.", "expected": "Recompute closure/reseal and requalify.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/features/HAM-FEAT-13-GovernedWorkforceAndContinuity/GovernedWorkforceAndContinuity.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/features/HAM-FEAT-13-GovernedWorkforceAndContinuity/GovernedWorkforceAndContinuity.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

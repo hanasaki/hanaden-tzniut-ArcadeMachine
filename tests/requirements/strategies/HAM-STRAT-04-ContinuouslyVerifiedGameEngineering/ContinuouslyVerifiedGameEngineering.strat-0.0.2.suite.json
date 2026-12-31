@@ -1,0 +1,18 @@
+{
+  "id": "HAM-STRAT-04",
+  "class": "strat",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/ContinuouslyVerifiedGameEngineering.strat-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-STRAT-04-POS", "input_action": "Run scoped child delivery and parent reconstruction/own integration from exact base.", "expected": "Independent exact receipts and parent suite qualify; each execution counted once.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-STRAT-04-NEG", "input_action": "Use self-review, stale base or missing mandatory test.", "expected": "Unqualified; no promotion or fabricated pass.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-STRAT-04-EDGE", "input_action": "Cancel leaf before terminal.", "expected": "Partial evidence retained with incomplete/cancelled status.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"}
+  ],
+  "parent_source": null,
+  "owned_children": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/VerifyComposition.moti-0.0.2.md", "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/GovernedWorkforce.moti-0.0.2.md"],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/VerifyComposition.moti-0.0.2.md", "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/GovernedWorkforce.moti-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

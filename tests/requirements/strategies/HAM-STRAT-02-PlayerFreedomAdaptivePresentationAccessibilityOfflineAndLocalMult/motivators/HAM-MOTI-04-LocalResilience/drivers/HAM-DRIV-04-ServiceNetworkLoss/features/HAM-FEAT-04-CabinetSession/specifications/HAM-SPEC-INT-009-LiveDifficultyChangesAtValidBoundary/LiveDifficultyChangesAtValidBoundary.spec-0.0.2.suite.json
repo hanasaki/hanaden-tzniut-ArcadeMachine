@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-009",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-04-CabinetSession/specifications/HAM-SPEC-INT-009-LiveDifficultyChangesAtValidBoundary/LiveDifficultyChangesAtValidBoundary.spec-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-009-POS", "input_action": "Start revision r1 and permitted skill change at named safe tick.", "expected": "r2 effective value and one commit receipt; declared score policy and progress retained.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-009-NEG", "input_action": "Request out-of-range or stale revision.", "expected": "Reject preserving r1 and replay.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-009-EDGE", "input_action": "Request bound value.", "expected": "Accept exactly if game permits; adjacent out-of-range rejected.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-04-CabinetSession/CabinetSession.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-04-CabinetSession/CabinetSession.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

@@ -1,7 +1,13 @@
-# Acceptance
+# Acceptance contracts - 0.0.2
 
-Each requirement owns its suite in [specs](../specs/engineering.md). Record run ID, exact build, inputs, expected and actual results, validation and verification evidence before marking any requirement passed.
+Copyright 2026 Frederick Bloom. AGPL-3.0-only.
 
-## Running the contract checks
+Each owned Markdown node under [specs/strategies](../specs/strategies/) owns its positive, negative and boundary suite. [Integrated specification](../specs/engineering.md) and the JSON mirrors under requirements/ are derived views. Primary ownership, explicit prerequisite dependencies, inherited impact-only crosslinks and Alpha/Conditional/Deferred scope are distinguished. Existing HAM and POS/NEG IDs are preserved. Run actual per-node and enrolled composition/regression suite only after explicit work authorization, exact target/tool/fixture identity, independent verifier/validator, and qualified isolation. Missing/failed/blocked/NOT RUN evidence cannot qualify a node. Conditional/deferred items do not count as mandatory alpha unless separately approved and enrolled. Never infer a pass from this static inventory.
 
-Run `python3 tests/verify_requirements.py` from the repository root. The checker uses the Python 3 standard library and needs no package installation. Scenario suites are acceptance contract fixtures with execution status `NOT RUN`. The checker validates their structure and rollup behavior. Game execution evidence is recorded separately when available.
+Record exact run/attempt and source/build/compiler/profile/policy/target/fixture identities, actual inputs/results/status, raw evidence, independent verification and intended-use validation. Freeze expected leaf identity by vector/spec revision/build/target/fixture within a qualification run. Shared evidence references deduplicate; repeated or unexpected actual executions block the root even if passing. Attempts and retry work remain separate ledger records, never extra expected leaves or cherry-picked qualification. See SPEC-029 and the pinned originals in docs/references/EngineeringReferenceApplicability-0.0.2.md. Coverage measurement and all product execution remain NOT RUN.
+
+## Tooling status
+
+The inherited 0.0.1 Python assembly and verification scripts are stale, unapproved under the owner tooling invariant, and must not run for this revision. They remain historical source, not current authority: their fixed inventory counts, browser-only generated header and implicit related-source rollup are incompatible with 0.0.2. Replace with authorized Bash or Rust/Rust scripting (ZScript) and independently qualify the replacement against the canonical graph, scoped prerequisites, exact Markdown/JSON mirrors, execution identity and negative fixtures before use. Approved tools are Bash, Rust/ZScript, JSON/JSONL, Git and mise; pin exact stable and dated nightly for ZScript, approved Zenoh Rust library and minimal established permissive dependencies. Any other tool/library needs explicit approval.
+
+This documentation handoff was assembled and statically checked with Bash/standard shell utilities after the tooling correction; this is not execution verification, product validation or release qualification. No legacy Python script was run for this revision. Implementation remains BLOCKED pending actual tools and qualified isolation; do not install, test product code or promote without authority.

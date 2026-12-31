@@ -1,0 +1,18 @@
+{
+  "id": "HAM-DRIV-08",
+  "class": "driv",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/UnmanagedDelegation.driv-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-DRIV-08-POS", "input_action": "Return bounded candidate with containment/audit.", "expected": "Exact parent reconstruction accepted.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-DRIV-08-NEG", "input_action": "Missing sandbox proof or worker Git.", "expected": "Block; no promotion.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-DRIV-08-EDGE", "input_action": "Interrupted session.", "expected": "Preserve evidence; freeze affected assignment.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/GovernedWorkforce.moti-0.0.2.md",
+  "owned_children": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/features/HAM-FEAT-13-GovernedWorkforceAndContinuity/GovernedWorkforceAndContinuity.feat-0.0.2.md"],
+  "required_dependencies": [],
+  "cross_references": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/EngineeringProcess.feat-0.0.2.md"],
+  "related_sources": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/EngineeringProcess.feat-0.0.2.md", "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/features/HAM-FEAT-13-GovernedWorkforceAndContinuity/GovernedWorkforceAndContinuity.feat-0.0.2.md", "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/GovernedWorkforce.moti-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

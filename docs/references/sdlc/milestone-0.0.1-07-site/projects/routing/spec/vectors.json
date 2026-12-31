@@ -1,0 +1,27 @@
+[
+  {
+    "case": "ROUTING-T01",
+    "given": "Input 100, output 300, both rates 5, fixed 0",
+    "expect": "2000 pico-USD"
+  },
+  {
+    "case": "ROUTING-T02",
+    "given": "Equal rates and totals for B then A",
+    "expect": "Choose A"
+  },
+  {
+    "case": "ROUTING-T03",
+    "given": "Unavailable zero-cost model with priced eligible model",
+    "expect": "Select priced model"
+  },
+  {
+    "case": "ROUTING-T04",
+    "given": "Missing input rate, expired quote and inadequate context only",
+    "expect": "NO_ELIGIBLE_MODEL"
+  },
+  {
+    "case": "ROUTING-T05",
+    "given": "Use examples/swarm.ndjson",
+    "expect": "fixture-local, cost 10000000 pico-USD"
+  }
+]

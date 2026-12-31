@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-029",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/specifications/HAM-SPEC-INT-029-NestedSuitesDeduplicateLeafIdsAndEvidence/NestedSuitesDeduplicateLeafIdsAndEvidence.spec-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-029-POS", "input_action": "Two nested references to same leaf execution, a different-target leaf and parent own suite.", "expected": "Exact expected denominator and unique observations, complete evidence and qualified parent disposition.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-029-NEG", "input_action": "Repeat a leaf, include unexpected ID, omit or block a required child, or conflict its result.", "expected": "Root not qualified even if repeated execution passes; exact disposition and work ledger retained.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-029-EDGE", "input_action": "Retry after failure or shared leaf reference under distinct parents.", "expected": "Never inflate denominator or cherry-pick PASS; shared evidence once; retry separately tracked and new qualified run complete.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/EngineeringProcess.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/features/HAM-FEAT-10-EngineeringProcess/EngineeringProcess.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-045",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-06-OpenStewardshipAndCopyleftAttributionAndIndependentHosting/motivators/HAM-MOTI-09-DurableStewardship/drivers/HAM-DRIV-09-UntrackedProprietaryForks/features/HAM-FEAT-14-SourceStewardshipAndIndependentHosting/specifications/HAM-SPEC-INT-045-ReleaseRightsAndDependencyClosure/ReleaseRightsAndDependencyClosure.spec-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-045-POS", "input_action": "Review candidate resolved graph, source/licenses/asset approvals and target inventory independently.", "expected": "Complete exact lawful closure and notices; no unapproved exception.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-045-NEG", "input_action": "Missing rights, forbidden license or wrong target resolution.", "expected": "Release blocked; prior version unchanged.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-045-EDGE", "input_action": "Unknown license or ambiguity.", "expected": "Pending owner and qualified rights review; no invented clearance.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-06-OpenStewardshipAndCopyleftAttributionAndIndependentHosting/motivators/HAM-MOTI-09-DurableStewardship/drivers/HAM-DRIV-09-UntrackedProprietaryForks/features/HAM-FEAT-14-SourceStewardshipAndIndependentHosting/SourceStewardshipAndIndependentHosting.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-06-OpenStewardshipAndCopyleftAttributionAndIndependentHosting/motivators/HAM-MOTI-09-DurableStewardship/drivers/HAM-DRIV-09-UntrackedProprietaryForks/features/HAM-FEAT-14-SourceStewardshipAndIndependentHosting/SourceStewardshipAndIndependentHosting.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

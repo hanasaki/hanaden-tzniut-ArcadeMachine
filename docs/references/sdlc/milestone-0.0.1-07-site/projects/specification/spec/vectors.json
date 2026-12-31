@@ -1,0 +1,22 @@
+[
+  {
+    "case": "SPECIFICATION-T01",
+    "given": "Parse lifecycle.md",
+    "expect": "Nine edges in declared order"
+  },
+  {
+    "case": "SPECIFICATION-T02",
+    "given": "Parse examples/invalid.md",
+    "expect": "AMBIGUOUS"
+  },
+  {
+    "case": "SPECIFICATION-T03",
+    "given": "One unconnected source state",
+    "expect": "UNREACHABLE"
+  },
+  {
+    "case": "SPECIFICATION-T04",
+    "given": "Missing trigger",
+    "expect": "NO_TRIGGER"
+  }
+]

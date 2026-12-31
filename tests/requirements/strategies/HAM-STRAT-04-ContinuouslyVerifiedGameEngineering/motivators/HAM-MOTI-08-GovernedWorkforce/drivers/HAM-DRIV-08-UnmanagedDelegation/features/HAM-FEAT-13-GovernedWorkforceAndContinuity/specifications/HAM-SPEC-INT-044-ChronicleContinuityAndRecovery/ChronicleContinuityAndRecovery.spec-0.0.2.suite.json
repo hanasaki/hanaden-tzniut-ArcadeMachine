@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-044",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/features/HAM-FEAT-13-GovernedWorkforceAndContinuity/specifications/HAM-SPEC-INT-044-ChronicleContinuityAndRecovery/ChronicleContinuityAndRecovery.spec-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-044-POS", "input_action": "Replay known complete prefix and retry/partial fixture; compare object lengths/digests and rebuild state.", "expected": "Correct chain, distinct attempts, dedup receipts and OPEN state; private exact bytes preserved.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-044-NEG", "input_action": "Missing object/hash mismatch or conflicting receipt.", "expected": "Hold capture qualification, preserve observations, no fabrication.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-044-EDGE", "input_action": "Abrupt interrupted session.", "expected": "Unknown terminal retained; resume same prefix or explicit authorized new session.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/features/HAM-FEAT-13-GovernedWorkforceAndContinuity/GovernedWorkforceAndContinuity.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-08-GovernedWorkforce/drivers/HAM-DRIV-08-UnmanagedDelegation/features/HAM-FEAT-13-GovernedWorkforceAndContinuity/GovernedWorkforceAndContinuity.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-013",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-05-Multiplayer/specifications/HAM-SPEC-INT-013-SameDeviceMultiplayerAndChessLocally/SameDeviceMultiplayerAndChessLocally.spec-0.0.2.md",
+  "scope": "Conditional",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-013-POS", "input_action": "Approved two seats A/B send same-tick actions.", "expected": "Declared order and independent expected per-seat effects.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-013-NEG", "input_action": "Disconnected/unapproved seat acts.", "expected": "Neutral/reject and no cross-seat effect.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-013-EDGE", "input_action": "Game declares single seat.", "expected": "Extra seat unavailable; no multiplayer claim.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-05-Multiplayer/Multiplayer.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-04-LocalResilience/drivers/HAM-DRIV-04-ServiceNetworkLoss/features/HAM-FEAT-05-Multiplayer/Multiplayer.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

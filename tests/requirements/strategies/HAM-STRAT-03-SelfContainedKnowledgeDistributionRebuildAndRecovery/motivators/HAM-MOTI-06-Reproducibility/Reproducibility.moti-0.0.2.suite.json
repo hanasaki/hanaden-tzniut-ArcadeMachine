@@ -1,0 +1,18 @@
+{
+  "id": "HAM-MOTI-06",
+  "class": "moti",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-03-SelfContainedKnowledgeDistributionRebuildAndRecovery/motivators/HAM-MOTI-06-Reproducibility/Reproducibility.moti-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-MOTI-06-POS", "input_action": "Extract clean installation and reconstruct from pinned input/target.", "expected": "Independent digest/bytes agree; offline editor/play workflow actual.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-06-NEG", "input_action": "Missing source or different binary digest.", "expected": "Block qualification; report unavailable material.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-06-EDGE", "input_action": "Requested unsupported IDE.", "expected": "Unavailable capability, no marketplace download.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-03-SelfContainedKnowledgeDistributionRebuildAndRecovery/SelfContainedKnowledgeDistributionRebuildAndRecovery.strat-0.0.2.md",
+  "owned_children": ["specs/strategies/HAM-STRAT-03-SelfContainedKnowledgeDistributionRebuildAndRecovery/motivators/HAM-MOTI-06-Reproducibility/drivers/HAM-DRIV-06-LostCodeContext/LostCodeContext.driv-0.0.2.md"],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-03-SelfContainedKnowledgeDistributionRebuildAndRecovery/motivators/HAM-MOTI-06-Reproducibility/drivers/HAM-DRIV-06-LostCodeContext/LostCodeContext.driv-0.0.2.md", "specs/strategies/HAM-STRAT-03-SelfContainedKnowledgeDistributionRebuildAndRecovery/SelfContainedKnowledgeDistributionRebuildAndRecovery.strat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

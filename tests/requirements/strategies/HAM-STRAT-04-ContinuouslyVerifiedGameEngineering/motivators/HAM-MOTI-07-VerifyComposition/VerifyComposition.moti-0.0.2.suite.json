@@ -1,0 +1,18 @@
+{
+  "id": "HAM-MOTI-07",
+  "class": "moti",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/VerifyComposition.moti-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-MOTI-07-POS", "input_action": "Supply independently accepted leaf receipts and execute parent suite.", "expected": "Own result plus all enrolled child/dependency outcomes accepted once.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-07-NEG", "input_action": "Missing parent suite or failed required child.", "expected": "Parent unqualified even if other tests green.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"},
+    {"case_id": "HAM-MOTI-07-EDGE", "input_action": "Same leaf receipt referenced twice.", "expected": "One physical execution in rollup.", "verification": "Independent reviewer checks composed evidence and exact expected result, plus own case distinct from enrolled child/dependency runs.", "validation": "Independent maintainer exercises the governed workflow and observes expected outcome, limitations and audit; no product qualification inferred.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/ContinuouslyVerifiedGameEngineering.strat-0.0.2.md",
+  "owned_children": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/PassingPartsMayFailTogether.driv-0.0.2.md"],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/motivators/HAM-MOTI-07-VerifyComposition/drivers/HAM-DRIV-07-PassingPartsMayFailTogether/PassingPartsMayFailTogether.driv-0.0.2.md", "specs/strategies/HAM-STRAT-04-ContinuouslyVerifiedGameEngineering/ContinuouslyVerifiedGameEngineering.strat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}

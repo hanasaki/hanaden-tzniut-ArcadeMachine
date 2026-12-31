@@ -1,0 +1,18 @@
+{
+  "id": "HAM-SPEC-INT-008",
+  "class": "spec",
+  "version": "0.0.2",
+  "source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-03-PlayerControlAndInclusion/drivers/HAM-DRIV-03-DiversePlayersScreens/features/HAM-FEAT-03-InputAudio/specifications/HAM-SPEC-INT-008-ActualHardwareTestToneAndGameSoundsAudible/ActualHardwareTestToneAndGameSoundsAudible.spec-0.0.2.md",
+  "scope": "Alpha",
+  "cases": [
+    {"case_id": "HAM-SPEC-INT-008-POS", "input_action": "Witness tone and gameplay cue, change permitted volume and mute.", "expected": "Audible output/level or silence as requested; score/replay unchanged; callback bounded.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent player or maintainer exercises the stated positive use case and confirms actual outcome, not only a log.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-008-NEG", "input_action": "Deny browser autoplay/unplug audio.", "expected": "Actionable diagnostic, no phantom playback claim or sim mutation.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user observes safe denial or failure, preserved state/artifact as applicable and actionable recovery.", "status": "NOT RUN"},
+    {"case_id": "HAM-SPEC-INT-008-EDGE", "input_action": "Request volume extrema and mute.", "expected": "Observed permitted level/silence and no audio-state coupling.", "verification": "Independent reviewer observes exact fixture/input, target/build, raw output/state/diagnostic and compares with expected; record run identity and evidence.", "validation": "Independent intended user exercises the named boundary and observes documented result and limitation.", "status": "NOT RUN"}
+  ],
+  "parent_source": "specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-03-PlayerControlAndInclusion/drivers/HAM-DRIV-03-DiversePlayersScreens/features/HAM-FEAT-03-InputAudio/InputAudio.feat-0.0.2.md",
+  "owned_children": [],
+  "required_dependencies": [],
+  "cross_references": [],
+  "related_sources": ["specs/strategies/HAM-STRAT-02-PlayerFreedomAdaptivePresentationAccessibilityOfflineAndLocalMult/motivators/HAM-MOTI-03-PlayerControlAndInclusion/drivers/HAM-DRIV-03-DiversePlayersScreens/features/HAM-FEAT-03-InputAudio/InputAudio.feat-0.0.2.md"],
+  "execution_status": "NOT RUN"
+}
