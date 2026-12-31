@@ -1,0 +1,1 @@
+Future tool upgrade policy: may preapproved compatible or security/bug-fix updates be automatically promoted only after independently passing full regression, licensing, and reproducibility gates, with breaking changes held for your review?

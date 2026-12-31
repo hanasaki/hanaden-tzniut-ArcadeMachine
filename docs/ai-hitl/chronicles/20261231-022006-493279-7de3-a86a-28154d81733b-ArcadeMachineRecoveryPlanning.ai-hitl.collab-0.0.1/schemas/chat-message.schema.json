@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hanaden:arcade:recovery-planning-chat:0.0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "role": {
+      "enum": [
+        "user",
+        "assistant"
+      ]
+    },
+    "text": {
+      "type": "string"
+    },
+    "fidelity": {
+      "enum": [
+        "exact-visible-text",
+        "exact-text-supplied-by-coordinator",
+        "derived-summary-not-verbatim"
+      ]
+    },
+    "capture_source": {
+      "type": "string"
+    },
+    "text_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "text_bytes": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    }
+  },
+  "required": [
+    "role",
+    "text",
+    "fidelity",
+    "capture_source",
+    "text_sha256",
+    "text_bytes"
+  ]
+}

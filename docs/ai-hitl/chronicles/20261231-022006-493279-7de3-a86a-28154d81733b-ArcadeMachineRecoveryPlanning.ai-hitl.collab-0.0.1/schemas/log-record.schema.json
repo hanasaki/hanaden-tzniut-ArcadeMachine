@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hanaden:arcade:recovery-planning-log:0.0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "enum": [
+        "capture-gap",
+        "research-finding",
+        "research-pending",
+        "scope-guard",
+        "process"
+      ]
+    },
+    "detail": {
+      "type": "string"
+    },
+    "evidence_scope": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "category",
+    "detail",
+    "evidence_scope"
+  ]
+}

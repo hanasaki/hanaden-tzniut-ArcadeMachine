@@ -1,0 +1,1 @@
+Should the Linux native fast path use trusted statically linked Rust implementations, with dynamically discovered extensions limited to verified WASM cells (no native shared-library plugins)?

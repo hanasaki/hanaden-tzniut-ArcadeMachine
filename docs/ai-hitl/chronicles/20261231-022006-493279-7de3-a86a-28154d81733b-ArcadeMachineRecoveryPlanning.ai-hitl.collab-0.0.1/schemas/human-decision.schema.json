@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hanaden:arcade:recovery-planning-decision:0.0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "decision": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "authorized-limited",
+        "requested",
+        "pending-approval",
+        "prohibited"
+      ]
+    },
+    "basis": {
+      "type": "string"
+    },
+    "fidelity": {
+      "const": "derived-interpretation-not-verbatim"
+    }
+  },
+  "required": [
+    "decision",
+    "status",
+    "basis",
+    "fidelity"
+  ]
+}
