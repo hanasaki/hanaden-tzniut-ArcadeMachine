@@ -1,35 +1,36 @@
-# Arcade Machine
+# Hanaden Arcade Machine
 
-Arcade Machine is a browser arcade design with original, data-only cartridges, offline play, accessible controls, help, local state and a marketing entry page. This repository currently contains recovered engineering specifications and their acceptance suites. Executable gameplay and production deployment remain unqualified.
+An original arcade gaming cabinet and collectible game-cartridge system. Version 0.0.2 alpha has initial documentation-only governance and continuity checkpoints on the authorized recovery/0.0.2-alpha branch; full design documentation follows under independent audit. No independently qualified executable gameplay, deployment or production release is claimed.
+
+Planned native Rust and existing-browser WebAssembly runtimes share deterministic logical gameplay and trusted versioned library contracts. One per-target executable will embed host libraries, a self-extractable VS Code extension, browser export and original source-only HGL cartridge/developer references. No native game payload, custom VM or bundled browser. The first direct-host reference tests an original asteroid game before deriving the cartridge ABI/language. Offline play, controls, live presentation/settings, catalog and safe admission are in scope; network multiplayer is deferred.
 
 ## Read the design
 
-- [Architecture and technical contracts](docs/arch-design/ArcadeMachine.arch.0.0.1-draft-001.md)
-- [Complete engineering specification](specs/engineering.md)
-- [Individually owned requirements](specs/strategies/)
-- [Recovery limitations](engineering/recovery-gaps.md)
-- [Game-local collaboration history](docs/ai-hitl/chronicles/)
-- [Recovered identity standards](specs/standards/)
+- [Constitution](CONSTITUTION.md)
+- [Approved agent contract](AGENTS.md)
+- [0.0.2 Draft003 architecture](docs/arch-design/ArcadeMachine.arch.0.0.2-draft-003.md)
+- [Historical recovery architecture](docs/arch-design/ArcadeMachine.arch.0.0.1-draft-001.md)
+- [Engineering specification (generated view)](specs/engineering.md)
+- [Owned requirement tree](specs/strategies/)
+- [Engineering recovery gaps](engineering/recovery-gaps.md)
+- [Continuity and recovery evidence](docs/recovery/ContextContinuityReport-0.0.2.md)
+- [Game-local Chronicle (private)](docs/ai-hitl/chronicles/)
+- [Identity standards](specs/standards/)
+- [Version history](CHANGELOG.md)
 
-The product is Arcade Machine. Browser delivery is the active scope. Historical native/editor material is retained as source context and requires explicit scope approval before implementation.
+Verify paths at approved checkpoint; older designs remain historical evidence, not qualification. Preserve stable HAM identifiers and acceptance suites per node, with independent verification/validation. Consult the approved AGENTS.md and pinned swarm references/templates before authorized work. Product implementation is blocked until qualified isolation, exact tools, target facilities and approved scopes are demonstrated.
 
-## Verify the documents
+## Verify documentation
 
-Run from the worktree root with Python 3 and the dependencies declared by the verification scripts.
+Historical repository commands, to be invoked only after authorized scope, confirmed paths and preflight:
 
-```sh
-python3 specs/assemble.py
-python3 tests/verify_requirements.py
-```
+    python3 specs/assemble.py
+    python3 tests/verify_requirements.py
 
-The first command regenerates the integrated specification from its owned requirement documents. The second checks requirement structure, links, suites and other declared documentation invariants. A successful documentation check does not establish a passing browser gameplay test. Every requirement records its actual execution status and evidence separately.
+The first regenerates the integrated view from owned requirement documents; the second verifies documentation structure and trace/suites. These are not gameplay tests, and no execution of them is claimed by this document. Code, test execution, deployment and external site generation are not part of initial documentation checkpoint.
 
-## Engineering ownership
+## Publication and license
 
-Strategies own motivators, motivators own drivers, drivers own features, and features own specifications. Every node has acceptance suites with inputs, expected outputs, verification and validation. Parent regression incorporates child executions once and retains its own acceptance tests. Preserve stable HAM identifiers when editing a requirement.
+Existing marketing source is under docs/site-src. Configure Play only on verified qualified release URL; 0.0.1 production identity/link is not yet substantiated. Preserve private Chronicle and evidence capture gaps; do not publish owner discourse or private payloads. Original 0.0.1 release, if verified, stays read-only.
 
-## Publication
-
-The marketing source is under docs/site-src. Configure its Play link after a qualified game release URL exists. The local Chronicle preserves selected visible dialogue with explicit coverage gaps. Preserve original source bytes and attribution when creating exports.
-
-Copyright 2026 Frederick Bloom. See LICENSE and NOTICE.md for distribution terms.
+Copyright 2026 Frederick Bloom. AGPL-3.0-only official project and cartridges; see LICENSE and NOTICE.md. External dependencies subject to approved permissive/noncopyleft policy and compatible attribution. No unlicensed copied commercial game or asset.

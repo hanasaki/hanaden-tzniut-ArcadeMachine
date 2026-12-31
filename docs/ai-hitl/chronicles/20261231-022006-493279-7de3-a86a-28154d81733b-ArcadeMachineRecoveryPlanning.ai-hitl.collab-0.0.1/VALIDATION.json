@@ -1,12 +1,12 @@
 {
   "result": "PASS",
-  "events": "64",
+  "events": "71",
   "schema_header_and_bindings": "PASS",
   "all_payloads_digests_and_bytes": "PASS",
   "all_raw_text_digests_and_exact_roundtrip": "PASS",
   "sequence_causal_links_hash_chain": "PASS",
   "observation_time_monotonic": "PASS",
-  "operation_pairs": "5",
+  "operation_pairs": "6",
   "state": "OPEN",
   "chat_count_by_fidelity": {
     "user/exact-visible-text": 1,
@@ -16,7 +16,7 @@
     "assistant/exact-text-supplied-by-coordinator": 4
   },
   "header_sha256": "553df22756463ed767c9d177c9094a2118be6c6e61632c3eb7c92b43dab55c5b",
-  "tail_sha256": "3b72fc4ba7a3647ab9b8ee8b680f7778643266183bbe323718eaccbfd62e9ba4",
+  "tail_sha256": "63686ac187c714581643eb330ee3104166d5ac99e7349ed592e79a4d796fc62b",
   "append_prefix_byte_equivalence": "PASS",
   "qualification_limit": "Local schema/hash/CAS/replay consistency only; not complete transcript, original source timing, external authenticity, product test or release. Implementation BLOCKED."
 }
