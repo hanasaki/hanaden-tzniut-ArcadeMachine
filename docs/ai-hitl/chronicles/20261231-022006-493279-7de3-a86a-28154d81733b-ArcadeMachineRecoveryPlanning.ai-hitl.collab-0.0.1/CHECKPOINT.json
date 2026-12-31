@@ -1,8 +1,8 @@
 {
   "header_sha256": "553df22756463ed767c9d177c9094a2118be6c6e61632c3eb7c92b43dab55c5b",
-  "tail_sha256": "63686ac187c714581643eb330ee3104166d5ac99e7349ed592e79a4d796fc62b",
-  "journal_sha256": "8019ea9821f0e02be94b288e5aac85e7dcf0eccc5d96902615eb6731942919c0",
-  "event_count": "71",
-  "checkpoint_observed_at": "2026-12-31T11:45:31.051142Z",
+  "tail_sha256": "724b7d33fae3e5d786d612e6e7f1c4ec9c7c3b9d95da423996381212f6decb80",
+  "journal_sha256": "44fc3716870888227ca61597f152d6ecbe14111df8fe255a95ec439dd728f4e2",
+  "event_count": "78",
+  "checkpoint_observed_at": "2026-12-31T11:51:12.458266Z",
   "trust": "Local integrity checkpoint only; no independent platform trust anchor."
 }
