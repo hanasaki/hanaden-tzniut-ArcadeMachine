@@ -1,8 +1,1 @@
-{
-  "header_sha256": "553df22756463ed767c9d177c9094a2118be6c6e61632c3eb7c92b43dab55c5b",
-  "tail_sha256": "863b04cb8e4dfbb335f7c70a6a320affd2b44a6943132b4f836aa7207e08ab5b",
-  "journal_sha256": "b4bf1cfff8090b6b190c9edd3f2d812230f233ff06089f3f51a6a6196f3d121e",
-  "event_count": "87",
-  "checkpoint_observed_at": "2026-12-31T12:54:50.471075Z",
-  "trust": "Local integrity checkpoint only; no independent platform trust anchor."
-}
+{"header_sha256":"553df22756463ed767c9d177c9094a2118be6c6e61632c3eb7c92b43dab55c5b","tail_sha256":"07792e88711ca8fb8a2eea9aec1c9c089ceb523581d71f4830f0842665b3313c","journal_sha256":"39cb1108d09a4403cad683806b180e613c8c348a64f7990f179fb46b64073661","event_count":"97","checkpoint_observed_at":"2026-12-31T13:27:20.851937Z","trust":"Local Bash fixed-format check only; no independent platform trust anchor."}
