@@ -387,3 +387,39 @@ kbd {
   .site-header nav { column-gap: .75rem; }
   .site-header nav a { font-size: .77rem; }
 }
+
+.checkpoint {
+  margin-block-start: .65rem;
+  color: var(--muted);
+  font-size: .75rem;
+}
+
+.checkpoint code {
+  display: block;
+  color: var(--text);
+  font: 500 .76rem/1.55 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.play-instructions { margin-block-end: .9rem; }
+.controls { margin-block-end: .95rem; }
+
+.diagram-source { margin-block-start: .85rem; }
+
+.diagram-source summary {
+  color: var(--muted);
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+.diagram-source summary:hover { color: var(--accent); }
+
+.diagram-source pre {
+  overflow-x: auto;
+  padding: .6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--background);
+  color: var(--text);
+  font: .72rem/1.55 var(--mono);
+}

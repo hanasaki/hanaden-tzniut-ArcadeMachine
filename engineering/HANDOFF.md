@@ -2,6 +2,11 @@
 
 Frederick Bloom © 2026. **Documentation-only; implementation BLOCKED; all product tests NOT RUN.** This is the entry point for a successor agent/coordinator. Immutable owner-approved Draft003 describes the design, not authority to implement or release. Follow the concise/no-fluff principle, report evidence and actual blockers.
 
+
+## Delivery-specific authority
+
+The owner approved this delivery of the [recovery baseline landing page](../docs/deployments/tag-0.0.2-AttemptRecoveryBaselineStart-20261231/index.html), with Asteroid Belt 0.0.1 under its relative `./game/` route. This approval supersedes the earlier documentation-only and deployment hold solely for this versioned delivery. The recovery procedures below retain their original scope, including the separate qualification and verification gates. The remote starting tag, public deployment, and later verification tag each require their own observed receipts.
+
 ## Exact starting evidence and authority
 
 - Branch: `recovery/0.0.2-alpha`. Controller-verified pre-reconciliation audit basis: `8d372215142fb4743c4ec534384f34f99c834e475bdfc6ddc2b5346257e1621d`; committed Chronicle OPEN through sequence 78. Later staged capture or docs are not committed receipts. Trusted controller rechecks actual latest tip, ancestry, manifest, Chronicle and authorized scope after integration, records exact receipt; no predicted commit IDs. No main/develop/production mutation.

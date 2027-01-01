@@ -1,6 +1,8 @@
 # Hanaden Arcade Machine architecture
 
-[Landing page](index.html#architecture) · [Bundled Asteroid Belt alpha](deployments/0.0.1-alpha/) · [Original live Asteroid Belt deployment](https://hanaden-arcade-asteroid-belt-test.widepastry512.chatgpt.site/)
+Recovery checkpoint `tag-0.0.2-AttemptRecoveryBaselineStart-20261231`. The bundled playable prototype is Asteroid Belt 0.0.1-alpha.
+
+[Landing page](index.html#architecture) · [Bundled Asteroid Belt alpha](./game/)
 
 ## Asteroid Belt browser runtime · 0.0.1-alpha
 
@@ -16,7 +18,7 @@ flowchart TD
     S --> L["Local storage records high scores when a flight ends"]
 ```
 
-The cabinet also keeps the view and touch preferences in local storage when available. The scoped service worker caches a fixed list of same-origin distribution files for offline play on subsequent visits. See the [rendered runtime diagram](index.html#browser-runtime), [JavaScript cabinet](deployments/0.0.1-alpha/game.js), [service worker](deployments/0.0.1-alpha/sw.js) and [complete source archive](deployments/0.0.1-alpha/source.tar.gz).
+The cabinet also keeps the view and touch preferences in local storage when available. The scoped service worker caches a fixed list of same-origin distribution files for offline play on subsequent visits. See the [rendered runtime diagram](index.html#browser-runtime), [JavaScript cabinet](./game/game.js), [service worker](./game/sw.js) and [complete source archive](./game/source.tar.gz).
 
 ## Planned arcade · 0.0.2 HGL architecture
 
@@ -31,4 +33,4 @@ flowchart TD
     E --> H["Native Rust or browser cabinet provides rendering, audio, input and storage"]
 ```
 
-The alpha runs its bundled game engine directly. Its [HGL design draft](deployments/0.0.1-alpha/hgl-specification.html), [earlier arcade specification](deployments/0.0.1-alpha/specification.md) and [earlier cartridge API draft](deployments/0.0.1-alpha/cartridge-specification.md) document superseded proposals. The landing page shows the [planned cabinet flow](index.html#planned-cabinet).
+The alpha runs its bundled game engine directly. Its [HGL design draft](./game/hgl-specification.html), [earlier arcade specification](./game/specification.md) and [earlier cartridge API draft](./game/cartridge-specification.md) document superseded proposals. The landing page shows the [planned cabinet flow](index.html#planned-cabinet).

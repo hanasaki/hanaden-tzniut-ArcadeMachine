@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07121c">
   <meta name="description" content="Play Asteroid Belt, the Hanaden Arcade Machine browser preview, and see how the arcade is built.">
   <title>Hanaden Arcade Machine · Asteroid Belt</title>
-  <link rel="icon" type="image/png" href="deployments/0.0.1-alpha/icon-192.png">
+  <link rel="icon" type="image/png" href="./game/icon-192.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
       <nav aria-label="Main navigation">
         <a href="#gameplay">Gameplay</a>
         <a href="#architecture">Architecture</a>
-        <a href="deployments/0.0.1-alpha/source.tar.gz" download>Source <span aria-hidden="true">↓</span></a>
+        <a href="./game/source.tar.gz" download>Source <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
   </header>
@@ -28,12 +28,13 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <section class="intro" aria-labelledby="game-title">
-          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Browser preview · 0.0.1-alpha</p>
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> <span>Browser prototype · 0.0.1-alpha</span></p>
+          <p class="checkpoint">Recovery checkpoint <code>tag-0.0.2-AttemptRecoveryBaselineStart-20261231</code></p>
           <h1 id="game-title">Asteroid<br>Belt<span>.</span></h1>
           <p class="lead">Pilot through a drifting asteroid field. Collect energy cores and clear a path with a well-timed defense pulse.</p>
           <div class="actions">
-            <a class="play" href="deployments/0.0.1-alpha/"><span class="play-icon" aria-hidden="true"></span> Play Asteroid Belt</a>
-            <a class="external" href="https://hanaden-arcade-asteroid-belt-test.widepastry512.chatgpt.site/">Play on the original live site <span aria-hidden="true">↗</span></a>
+            <a class="play" href="./game/"><span class="play-icon" aria-hidden="true"></span> Play Asteroid Belt</a>
+            <a class="external" href="#gameplay">How to play <span aria-hidden="true">↓</span></a>
           </div>
         </section>
         <figure class="hero-figure">
@@ -47,7 +48,22 @@
 
     <div class="wrap detail-grid">
       <section id="gameplay" aria-labelledby="gameplay-title">
-        <h2 id="gameplay-title">Inside the game</h2>
+        <h2 id="gameplay-title">How to play</h2>
+        <p class="play-instructions">Choose <strong>Launch flight</strong>. Collect the glowing energy cores to advance through sectors, steer clear of drifting rocks and use the defense pulse to clear a path.</p>
+        <dl class="stack controls">
+          <div>
+            <dt>Steer</dt>
+            <dd>Use the arrow keys or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>. The alternate layout uses <kbd>I</kbd> for up, <kbd>J</kbd> for left, <kbd>K</kbd> for right and <kbd>M</kbd> for down. On touch screens, drag the on-screen joystick.</dd>
+          </div>
+          <div>
+            <dt>Defend and pause</dt>
+            <dd>Press <kbd>Space</kbd> or tap <strong>Pulse</strong> to repel hazards. Press <kbd>P</kbd> while the flight field has focus or choose <strong>Pause</strong> on the toolbar.</dd>
+          </div>
+          <div>
+            <dt>Change view or flight rules</dt>
+            <dd>The <strong>View</strong> button switches between top-down and perspective views of the same flight. Classic and Deluxe use planar movement. In <strong>Settings</strong>, choose <strong>Modern · spatial</strong> to add depth, then use <kbd>Q</kbd> to rise and <kbd>E</kbd> to sink, or the on-screen <strong>Rise</strong> and <strong>Sink</strong> controls.</dd>
+          </div>
+        </dl>
         <div class="shots">
           <figure>
             <a href="images/asteroid-belt-2d.jpg" aria-label="Open full-size 2D flight screenshot">
@@ -62,12 +78,11 @@
             <figcaption>Flight settings</figcaption>
           </figure>
         </div>
-        <p>Fly with the arrow keys, WASD or touch controls. Press <kbd>Space</kbd> for the defense pulse. Classic and Deluxe use planar rules, while Modern adds depth. Both views use the same simulation.</p>
       </section>
 
       <section id="architecture" aria-labelledby="architecture-title">
         <h2 id="architecture-title">How it runs</h2>
-        <p class="architecture-intro">Asteroid Belt is an original game and the arcade’s playable browser prototype.</p>
+        <p class="architecture-intro">Asteroid Belt is the arcade’s playable browser prototype. A fixed-step Rust engine handles gameplay in WebAssembly. The cabinet presents that state through Canvas 2D and Web Audio.</p>
         <figure class="architecture-diagram" id="browser-runtime">
           <figcaption>Asteroid Belt browser runtime · 0.0.1-alpha</figcaption>
           <ol class="flow" role="list">
@@ -81,6 +96,16 @@
             <li>Web Audio <small>Sound cues</small></li>
             <li>Local storage <small>High scores when a flight ends</small></li>
           </ul>
+          <details class="diagram-source">
+            <summary>Mermaid source</summary>
+            <pre><code class="language-mermaid">flowchart TD
+    I["Keyboard and touch input"] --&gt; J["JavaScript cabinet schedules 60 Hz steps"]
+    J --&gt;|"ham_tick and ham_command"| W["Rust game engine in WebAssembly"]
+    W --&gt;|"ham_value, ham_entity_count and ham_entity"| S["JavaScript reads state and entities"]
+    S --&gt; C["Canvas 2D renders top-down or perspective"]
+    S --&gt; A["Web Audio plays sound cues"]
+    S --&gt; L["Local storage records high scores when a flight ends"]</code></pre>
+          </details>
         </figure>
         <dl class="stack">
           <div>
@@ -100,17 +125,28 @@
           <figcaption>Planned arcade · 0.0.2 HGL architecture</figcaption>
           <ol class="flow" role="list">
             <li>Source-only HGL cartridge <small>Manifest, source and assets in a tar.gz package</small></li>
-            <li>Trusted HGL compiler <small>Compiles validated source to standard WebAssembly on admission or load</small></li>
+            <li>Cabinet validates the package</li>
+            <li>Trusted HGL compiler <small>Generates standard WebAssembly on admission or load</small></li>
             <li>Independent verification <small>Checks generated WebAssembly before execution</small></li>
-            <li>Sandboxed standard WebAssembly engine <small>Hosted by the native Rust cabinet or the browser cabinet</small></li>
+            <li>Sandboxed standard WebAssembly engine</li>
+            <li>Native Rust or browser cabinet <small>Provides rendering, audio, input and storage</small></li>
           </ol>
+          <details class="diagram-source">
+            <summary>Mermaid source</summary>
+            <pre><code class="language-mermaid">flowchart TD
+    P["Source-only HGL cartridge with manifest, source and assets"] --&gt; A["Cabinet validates the package"]
+    A --&gt; C["Trusted HGL compiler generates standard WebAssembly on admission or load"]
+    C --&gt; V["Independent verification of generated WebAssembly"]
+    V --&gt;|"Pass"| E["Sandboxed standard WebAssembly engine"]
+    E --&gt; H["Native Rust or browser cabinet provides rendering, audio, input and storage"]</code></pre>
+          </details>
         </figure>
-        <p class="architecture-intro">Source-only HGL cartridges are planned for the shared cabinet. The playable alpha runs its bundled game engine directly.</p>
+        <p class="architecture-intro">The planned cabinet takes game source and assets as input. The playable 0.0.1-alpha runs its bundled game engine directly.</p>
         <nav class="references" aria-label="Technical references">
           <a href="architecture.md" download>Architecture and Mermaid source <span aria-hidden="true">↓</span></a>
-          <a href="deployments/0.0.1-alpha/specification.md" download>Earlier arcade specification <span aria-hidden="true">↓</span></a>
-          <a href="deployments/0.0.1-alpha/cartridge-specification.md" download>Earlier cartridge API draft <span aria-hidden="true">↓</span></a>
-          <a href="deployments/0.0.1-alpha/hgl-specification.html">Historical HGL design draft <span aria-hidden="true">↗</span></a>
+          <a href="./game/specification.md" download>Earlier arcade specification <span aria-hidden="true">↓</span></a>
+          <a href="./game/cartridge-specification.md" download>Earlier cartridge API draft <span aria-hidden="true">↓</span></a>
+          <a href="./game/hgl-specification.html">Historical HGL design draft <span aria-hidden="true">↗</span></a>
         </nav>
       </section>
     </div>
@@ -119,7 +155,7 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <p>Copyright © 2026 Frederick Bloom</p>
-      <a href="deployments/0.0.1-alpha/LICENSE">AGPL-3.0-only</a>
+      <a href="./game/LICENSE">AGPL-3.0-only</a>
     </div>
   </footer>
 </body>

@@ -2,6 +2,11 @@
 
 Copyright 2026 Frederick Bloom. Standalone handoff for a new Codex Cloud Linux coordinator, authorized Arcade repository controller, independent specialists, and owner. Procedure and historical evidence only. All new execution and verification results start as NOT RUN.
 
+
+## Delivery-specific authority
+
+The owner approved this delivery of the [recovery baseline landing page](docs/deployments/tag-0.0.2-AttemptRecoveryBaselineStart-20261231/index.html), with Asteroid Belt 0.0.1 under its relative `./game/` route. This approval supersedes the earlier documentation-only and deployment hold solely for this versioned delivery. The recovery procedures below retain their original scope, including the separate qualification and verification gates. The remote starting tag, public deployment, and later verification tag each require their own observed receipts.
+
 ## 1. Briefing and charter
 
 Reproduce the owner's original Asteroid Belt 0.0.1 WASM and its complete authored browser site from the Arcade Machine starting tag. Establish two independent fresh source builds, byte equality with the historical WASM, deterministic ABI replay, and actual isolated Chrome gameplay and offline operation. Return exact artifacts and raw independent evidence. Under separately recorded authority, deliver the isolated reproduction branch, later verification tag, and repeat the qualification from its remote readback. The 0.0.2 name identifies the recovery checkpoint. The game under test is 0.0.1. A runnable 0.0.2 stub baseline or new implementation belongs to a separate authorized increment.
