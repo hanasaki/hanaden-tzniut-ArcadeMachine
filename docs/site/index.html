@@ -33,13 +33,13 @@
           <p class="lead">Pilot through a drifting asteroid field. Collect energy cores and clear a path with a well-timed defense pulse.</p>
           <div class="actions">
             <a class="play" href="deployments/0.0.1-alpha/"><span class="play-icon" aria-hidden="true"></span> Play Asteroid Belt</a>
-            <a class="external" href="https://hanaden-arcade-asteroid-belt-test.widepastry512.chatgpt.site/">Open original deployment <span aria-hidden="true">↗</span></a>
+            <a class="external" href="https://hanaden-arcade-asteroid-belt-test.widepastry512.chatgpt.site/">Play on the original live site <span aria-hidden="true">↗</span></a>
           </div>
         </section>
         <figure class="hero-figure">
-          <div class="hero-screen">
-            <img src="images/asteroid-belt-3d.jpg" alt="Asteroid Belt in 3D view, with the ship flying toward asteroids and glowing energy cores" fetchpriority="high">
-          </div>
+          <a class="hero-screen" href="images/asteroid-belt-3d.jpg" aria-label="Open full-size 3D flight screenshot">
+            <img src="images/asteroid-belt-3d.jpg" width="1363" height="936" alt="Asteroid Belt in 3D view, with the ship among asteroids and glowing energy cores on a perspective grid" fetchpriority="high">
+          </a>
           <figcaption><span>Asteroid Belt</span><span>3D view</span></figcaption>
         </figure>
       </div>
@@ -50,11 +50,15 @@
         <h2 id="gameplay-title">Inside the game</h2>
         <div class="shots">
           <figure>
-            <img src="images/asteroid-belt-2d.jpg" alt="Asteroid Belt flight field from above in 2D view" loading="lazy">
+            <a href="images/asteroid-belt-2d.jpg" aria-label="Open full-size 2D flight screenshot">
+              <img src="images/asteroid-belt-2d.jpg" width="1363" height="936" alt="Asteroid Belt flight field from above in 2D view" loading="lazy">
+            </a>
             <figcaption>2D flight field</figcaption>
           </figure>
           <figure>
-            <img src="images/asteroid-belt-settings.jpg" alt="Flight settings drawer showing difficulty, rules profile and high scores" loading="lazy">
+            <a href="images/asteroid-belt-settings.jpg" aria-label="Open full-size flight settings screenshot">
+              <img src="images/asteroid-belt-settings.jpg" width="1363" height="936" alt="Flight settings drawer showing difficulty, rules profile and high scores" loading="lazy">
+            </a>
             <figcaption>Flight settings</figcaption>
           </figure>
         </div>
@@ -63,6 +67,21 @@
 
       <section id="architecture" aria-labelledby="architecture-title">
         <h2 id="architecture-title">How it runs</h2>
+        <p class="architecture-intro">Asteroid Belt is an original game and the arcade’s playable browser prototype.</p>
+        <figure class="architecture-diagram" id="browser-runtime">
+          <figcaption>Asteroid Belt browser runtime · 0.0.1-alpha</figcaption>
+          <ol class="flow" role="list">
+            <li>Keyboard and touch input</li>
+            <li>JavaScript cabinet <small>Schedules 60 Hz simulation steps</small></li>
+            <li>Rust game engine in WebAssembly <small>Advances movement, collisions and scoring</small></li>
+            <li>JavaScript reads state and entities</li>
+          </ol>
+          <ul class="flow-outputs" role="list" aria-label="Outputs from sampled game state">
+            <li>Canvas 2D <small>Top-down or perspective</small></li>
+            <li>Web Audio <small>Sound cues</small></li>
+            <li>Local storage <small>High scores when a flight ends</small></li>
+          </ul>
+        </figure>
         <dl class="stack">
           <div>
             <dt>Simulation <span>Rust / WebAssembly</span></dt>
@@ -77,9 +96,21 @@
             <dd>High scores stay in the browser. Once the service worker finishes caching, the game can run offline on the same origin.</dd>
           </div>
         </dl>
+        <figure class="architecture-diagram" id="planned-cabinet">
+          <figcaption>Planned arcade · 0.0.2 HGL architecture</figcaption>
+          <ol class="flow" role="list">
+            <li>Source-only HGL cartridge <small>Manifest, source and assets in a tar.gz package</small></li>
+            <li>Trusted HGL compiler <small>Compiles validated source to standard WebAssembly on admission or load</small></li>
+            <li>Independent verification <small>Checks generated WebAssembly before execution</small></li>
+            <li>Sandboxed standard WebAssembly engine <small>Hosted by the native Rust cabinet or the browser cabinet</small></li>
+          </ol>
+        </figure>
+        <p class="architecture-intro">Source-only HGL cartridges are planned for the shared cabinet. The playable alpha runs its bundled game engine directly.</p>
         <nav class="references" aria-label="Technical references">
-          <a href="deployments/0.0.1-alpha/specification.md" download>Arcade specification <span aria-hidden="true">↓</span></a>
-          <a href="deployments/0.0.1-alpha/cartridge-specification.md" download>Cartridge API <span aria-hidden="true">↓</span></a>
+          <a href="architecture.md" download>Architecture and Mermaid source <span aria-hidden="true">↓</span></a>
+          <a href="deployments/0.0.1-alpha/specification.md" download>Earlier arcade specification <span aria-hidden="true">↓</span></a>
+          <a href="deployments/0.0.1-alpha/cartridge-specification.md" download>Earlier cartridge API draft <span aria-hidden="true">↓</span></a>
+          <a href="deployments/0.0.1-alpha/hgl-specification.html">Historical HGL design draft <span aria-hidden="true">↗</span></a>
         </nav>
       </section>
     </div>
