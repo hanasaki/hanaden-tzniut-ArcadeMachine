@@ -1,0 +1,71 @@
+---
+layout: null
+---
+{%- assign static_paths = site.static_files | map: "path" -%}
+{%- assign page_paths = site.pages | map: "path" -%}
+{%- assign paths = static_paths | concat: page_paths | sort -%}
+{%- assign directories = "" | split: "," -%}
+{%- for candidate in paths -%}
+  {%- assign normalized = candidate -%}
+  {%- assign first_character = normalized | slice: 0, 1 -%}
+  {%- if first_character == "/" -%}
+    {%- assign normalized = normalized | remove_first: "/" -%}
+  {%- endif -%}
+  {%- assign parts = normalized | split: "/" -%}
+  {%- assign leaf = parts | last -%}
+  {%- if parts.size == 2 and leaf == "index.html" -%}
+    {%- assign directories = directories | push: parts.first -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign directories = directories | uniq | sort -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07121c">
+<meta name="description" content="Explore the Hanaden Tzniut Arcade Machine deployment catalog.">
+<title>Hanaden · Tzniut Arcade Machine</title>
+<link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+<style>
+.catalog-list{padding:0;list-style:none;display:grid;gap:.65rem;margin:0}.catalog-list a{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:1.05rem 1.2rem;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:.35rem}.catalog-list a:hover{border-color:var(--accent);color:var(--accent)}.catalog-list .name{font:700 .83rem/1.5 var(--mono);overflow-wrap:anywhere;min-width:0}.catalog-list .arrow{color:var(--accent);flex:none}.screen.catalog-screen{min-height:11rem;display:grid;place-content:center;text-align:center;padding:1.4rem;background:radial-gradient(ellipse at center,#17434c,#051018 75%);border:1px solid #497e81;color:var(--accent)}.catalog-screen strong{font:900 clamp(1.4rem,3vw,2.2rem)/1.15 var(--display);letter-spacing:.04em}.catalog-screen small{display:block;font:700 .72rem var(--mono);margin-top:.65rem;color:#abc0ce}.catalog-empty{color:var(--muted);padding:1rem;border:1px solid var(--line);border-radius:.35rem}.footer{border-block-start:1px solid var(--line)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap header-row">
+<a class="brand" href="{{ '/' | relative_url }}" aria-label="Hanaden Tzniut Arcade Machine home"><span class="brand-mark" aria-hidden="true"></span><span>Hanaden <strong>Arcade Machine</strong></span></a>
+<nav aria-label="Main navigation"><a href="#deployments">Deployments</a></nav>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="title"><div class="wrap hero-grid">
+<div class="intro">
+<p class="eyebrow"><i class="indicator" aria-hidden="true"></i> Tzniut · Arcade Machine</p>
+<h1 id="title">The arcade<br>is yours<span>.</span></h1>
+<p class="lead">Explore the available arcade builds, their design and playable browser games.</p>
+<div class="actions"><a class="button primary" href="#deployments">Browse deployments ↓</a></div>
+</div>
+<div class="cabinet-scene" aria-hidden="true"><div class="cabinet">
+<div class="marquee"><span>✦</span><span>HANADEN <b>ARCADE</b></span><span>✦</span></div>
+<div class="screen-shell"><div class="screen catalog-screen"><strong>CHOOSE<br>YOUR GAME</strong><small>{{ directories.size }} available deployment{% unless directories.size == 1 %}s{% endunless %}</small></div></div>
+<div class="deck"><div class="joystick"><span></span></div><div class="deck-brand">TZNIUT</div><div class="buttons"><i></i><i></i><i></i></div></div>
+<div class="cabinet-front"><span class="speaker"></span><span class="coin-slot"><i></i></span><span class="speaker"></span></div>
+</div></div>
+</div></section>
+<section class="wrap section" id="deployments" aria-labelledby="deployments-title">
+<div class="section-heading"><div><p class="eyebrow">Available builds</p><h2 id="deployments-title">Deployments</h2></div></div>
+{% if directories.size > 0 %}
+<ul class="catalog-list">
+{% for directory in directories %}
+  {% assign destination = '/' | append: directory | append: '/' %}
+  <li><a href="{{ destination | relative_url | escape }}"><span class="name">{{ directory | escape }}</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="catalog-empty">No deployment directories are currently available.</p>
+{% endif %}
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-row"><span>© 2026 Frederick Bloom · Hanaden Tzniut Arcade Machine</span><span>AGPL-3.0-only</span></div></footer>
+</body>
+</html>
