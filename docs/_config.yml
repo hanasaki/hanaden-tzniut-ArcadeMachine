@@ -1,0 +1,14 @@
+# Only the catalog is templated. Keep the recovered distribution static.
+optional_front_matter:
+  enabled: false
+readme_index:
+  enabled: false
+relative_links:
+  enabled: false
+
+# Engineering records and old site source are not public site inputs.
+# Keep their original repository paths; do not copy them into Pages output.
+exclude:
+  - ai-hitl
+  - arch-design
+  - site-src
