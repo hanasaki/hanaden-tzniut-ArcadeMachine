@@ -5,7 +5,9 @@ Frederick Bloom © 2026. **Documentation-only; implementation BLOCKED; all produ
 
 ## Delivery-specific authority
 
-The owner approved this delivery of the [recovery baseline landing page](../docs/deployments/tag-0.0.2-AttemptRecoveryBaselineStart-20261231/index.html), with Asteroid Belt 0.0.1 under its relative `./game/` route. This approval supersedes the earlier documentation-only and deployment hold solely for this versioned delivery. The recovery procedures below retain their original scope, including the separate qualification and verification gates. The remote starting tag, public deployment, and later verification tag each require their own observed receipts.
+The owner approved this delivery of the [recovery baseline landing page](../site/tag-0.0.2-AttemptRecoveryBaselineStart-20261231/index.html), with Asteroid Belt 0.0.1 under its relative `./game/` route. This approval supersedes the earlier documentation-only and deployment hold solely for this versioned delivery. The recovery procedures below retain their original scope, including the separate qualification and verification gates. The remote starting tag, public deployment, and later verification tag each require their own observed receipts.
+
+The owner subsequently approved the root [deployment catalog](../site/index.html) in the dark Hanaden arcade theme, the complete versioned site under `site/tag-0.0.2-AttemptRecoveryBaselineStart-20261231/`, and a recovery-branch/tag update and verification. Keep the recovered original game bytes unchanged. Only the root catalog and versioned public assets under `site/` may be published. The owner retains publication control; the proposed GitHub Pages workflow is manual-only, requires the Pages source to be set to GitHub Actions, and must exist on the default branch before dispatch. Do not alter main/develop or enable publication without distinct authority. Record actual publication time separately from the baseline date. Independent reproduction remains separately gated.
 
 ## Exact starting evidence and authority
 

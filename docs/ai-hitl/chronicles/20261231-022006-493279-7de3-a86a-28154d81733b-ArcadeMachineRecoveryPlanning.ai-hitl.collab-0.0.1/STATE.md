@@ -11,3 +11,5 @@ Conclusion: Prior exact seq97 journal bytes preserved; seven observed log record
 Unresolved: complete transcript/source timing/usage; missing local historical manifest objects; controller/independent verification against actual remote prior manifest; current full handoff approval; qualified executor, formal test evidence and production release authority. No new archive policy or closure assumed.
 
 Continuation through sequence 105 remains OPEN. The appended local decision records the limited landing-page and game delivery. CHECKPOINT.json and VALIDATION.json retain their sequence-104 scope. Pending receipts include controller admission, remote tag readback, public availability and independent reproduction.
+
+Continuation through sequence 106 remains OPEN. The owner confirmed the new root catalog and path migration. Pending controller admission, independent audit, tag readback and owner-controlled Pages publication receipts remain open. Earlier receipts retain their original scope.
