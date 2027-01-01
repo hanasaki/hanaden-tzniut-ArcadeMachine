@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07121c">
+  <meta name="description" content="Play Asteroid Belt, the Hanaden Arcade Machine browser preview, and see how the arcade is built.">
+  <title>Hanaden Arcade Machine · Asteroid Belt</title>
+  <link rel="icon" type="image/png" href="deployments/0.0.1-alpha/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Hanaden <strong>Arcade Machine</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#gameplay">Gameplay</a>
+        <a href="#architecture">Architecture</a>
+        <a href="deployments/0.0.1-alpha/source.tar.gz" download>Source <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <section class="intro" aria-labelledby="game-title">
+          <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Browser preview · 0.0.1-alpha</p>
+          <h1 id="game-title">Asteroid<br>Belt<span>.</span></h1>
+          <p class="lead">Pilot through a drifting asteroid field. Collect energy cores and clear a path with a well-timed defense pulse.</p>
+          <div class="actions">
+            <a class="play" href="deployments/0.0.1-alpha/"><span class="play-icon" aria-hidden="true"></span> Play Asteroid Belt</a>
+            <a class="external" href="https://hanaden-arcade-asteroid-belt-test.widepastry512.chatgpt.site/">Open original deployment <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+        <figure class="hero-figure">
+          <div class="hero-screen">
+            <img src="images/asteroid-belt-3d.jpg" alt="Asteroid Belt in 3D view, with the ship flying toward asteroids and glowing energy cores" fetchpriority="high">
+          </div>
+          <figcaption><span>Asteroid Belt</span><span>3D view</span></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="wrap detail-grid">
+      <section id="gameplay" aria-labelledby="gameplay-title">
+        <h2 id="gameplay-title">Inside the game</h2>
+        <div class="shots">
+          <figure>
+            <img src="images/asteroid-belt-2d.jpg" alt="Asteroid Belt flight field from above in 2D view" loading="lazy">
+            <figcaption>2D flight field</figcaption>
+          </figure>
+          <figure>
+            <img src="images/asteroid-belt-settings.jpg" alt="Flight settings drawer showing difficulty, rules profile and high scores" loading="lazy">
+            <figcaption>Flight settings</figcaption>
+          </figure>
+        </div>
+        <p>Fly with the arrow keys, WASD or touch controls. Press <kbd>Space</kbd> for the defense pulse. Classic and Deluxe use planar rules, while Modern adds depth. Both views use the same simulation.</p>
+      </section>
+
+      <section id="architecture" aria-labelledby="architecture-title">
+        <h2 id="architecture-title">How it runs</h2>
+        <dl class="stack">
+          <div>
+            <dt>Simulation <span>Rust / WebAssembly</span></dt>
+            <dd>The Rust engine advances the flight, handling movement, collisions and scoring through a small WebAssembly interface.</dd>
+          </div>
+          <div>
+            <dt>Browser cabinet <span>JavaScript / Canvas</span></dt>
+            <dd>JavaScript passes input to the engine and renders its state in 2D or perspective on a Canvas 2D surface. Web Audio handles sound cues.</dd>
+          </div>
+          <div>
+            <dt>Local play <span>Storage / Service worker</span></dt>
+            <dd>High scores stay in the browser. Once the service worker finishes caching, the game can run offline on the same origin.</dd>
+          </div>
+        </dl>
+        <nav class="references" aria-label="Technical references">
+          <a href="deployments/0.0.1-alpha/specification.md" download>Arcade specification <span aria-hidden="true">↓</span></a>
+          <a href="deployments/0.0.1-alpha/cartridge-specification.md" download>Cartridge API <span aria-hidden="true">↓</span></a>
+        </nav>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Copyright © 2026 Frederick Bloom</p>
+      <a href="deployments/0.0.1-alpha/LICENSE">AGPL-3.0-only</a>
+    </div>
+  </footer>
+</body>
+</html>
